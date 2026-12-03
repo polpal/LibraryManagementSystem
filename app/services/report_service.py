@@ -24,7 +24,7 @@ from xml.sax.saxutils import escape
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from pathlib import Path
-from banglapdf import (
+from app.vendor.banglapdf import (
     register_fonts,
     BanglaParagraph,
     bangla_style,
