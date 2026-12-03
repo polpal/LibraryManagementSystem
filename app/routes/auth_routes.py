@@ -1,25 +1,40 @@
-from flask import Blueprint, render_template, redirect, url_for, flash
+import time
 
-from flask_login import login_user, logout_user, login_required, current_user
-from ..forms.login_form import LoginForm
-from ..models import User
+from flask import (
+    Blueprint,
+    render_template,
+    redirect,
+    url_for,
+    flash,
+    request,
+    session,
+)
+
+from flask_login import (
+    login_user,
+    logout_user,
+    login_required,
+    current_user,
+)
+
 from werkzeug.security import check_password_hash
+
+from ..models import User, db
+
+from ..forms.login_form import LoginForm
+from ..forms.confirm_login_form import ConfirmLoginForm
 from ..forms.forgot_password_form import ForgotPasswordForm
 from ..forms.reset_password_form import ResetPasswordForm
-from ..utils.email import send_reset_email
-from flask import request
-from flask import session
 
-from ..forms.confirm_login_form import ConfirmLoginForm
+from ..utils.email import send_reset_email
 
 from ..utils.session_manager import (
     generate_session_token,
     activate_session,
+    replace_active_session,
     invalidate_session,
+    is_session_valid,
 )
-import time
-
-from ..utils.session_manager import is_session_valid
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -51,34 +66,40 @@ def login():
             if (
                 current_user.is_authenticated
                 and current_user.id == user.id
-                and is_session_valid(user, session.get("active_session_token"))
+                and is_session_valid(
+                    user,
+                    session.get("active_session_token"),
+                )
             ):
                 return redirect(url_for("dashboard.dashboard"))
 
-            # An existing token requires confirmation.
-            if user.active_session_token:
+            # Generate a new session token.
+            token = generate_session_token()
+
+            # Atomically attempt to acquire a session.
+            if not activate_session(user, token):
 
                 session["pending_login_user_id"] = user.id
                 session["pending_login_created_at"] = time.time()
 
                 return redirect(url_for("auth.confirm_login"))
 
-            # No existing session: activate a new session.
-            token = generate_session_token()
-
-            activate_session(user, token)
-
+            # Session acquired successfully.
             login_user(user)
+
             session.permanent = True
             session["active_session_token"] = token
 
             if user.must_change_password:
 
-                flash("You must change your password before continuing.", "warning")
+                flash(
+                    "You must change your password before continuing.",
+                    "warning",
+                )
 
                 return redirect(url_for("auth.change_password"))
 
-            flash("Login successful", "success")
+            flash("Login successful.", "success")
 
             return redirect(url_for("dashboard.dashboard"))
 
@@ -88,36 +109,29 @@ def login():
 @auth_bp.route("/forgot-password", methods=["GET", "POST"])
 def forgot_password():
 
-    print("forgot_password route hit")
-
     form = ForgotPasswordForm()
-
-    print("Request method:", request.method)
 
     if form.validate_on_submit():
 
-        print("Form validated")
-
         user = User.query.filter_by(
-            username=form.username.data, email=form.email.data
+            username=form.username.data,
+            email=form.email.data,
         ).first()
 
-        print("Username entered:", form.username.data)
-        print("Email entered:", form.email.data)
-
         if user:
-            print("User found:", user.email)
             send_reset_email(user)
 
-        flash("If the account details are valid, a reset link has been sent.", "info")
+        flash(
+            "If the account details are valid, a reset link has been sent.",
+            "info",
+        )
 
         return redirect(url_for("auth.login"))
 
-    else:
-        if request.method == "POST":
-            print("Form errors:", form.errors)
-
-    return render_template("auth/forgot_password.html", form=form)
+    return render_template(
+        "auth/forgot_password.html",
+        form=form,
+    )
 
 
 @auth_bp.route("/reset-password/<token>", methods=["GET", "POST"])
@@ -137,15 +151,19 @@ def reset_password(token):
 
         user.set_password(form.password.data)
 
-        from ..models import db
-
         db.session.commit()
 
-        flash("Password reset successful. Please login.", "success")
+        flash(
+            "Password reset successful. Please login.",
+            "success",
+        )
 
         return redirect(url_for("auth.login"))
 
-    return render_template("auth/reset_password.html", form=form)
+    return render_template(
+        "auth/reset_password.html",
+        form=form,
+    )
 
 
 @auth_bp.route("/change-password", methods=["GET", "POST"])
@@ -159,20 +177,30 @@ def change_password():
         current_user.set_password(form.password.data)
         current_user.must_change_password = False
 
-        from ..models import db
-
         db.session.commit()
 
         flash("Password changed successfully.", "success")
 
         return redirect(url_for("dashboard.dashboard"))
 
-    return render_template("auth/reset_password.html", form=form)
+    return render_template(
+        "auth/reset_password.html",
+        form=form,
+    )
 
 
 @auth_bp.route("/logout")
 @login_required
 def logout():
+
+    browser_token = session.get("active_session_token")
+
+    invalidate_session(
+        current_user,
+        browser_token,
+    )
+
+    session.pop("active_session_token", None)
 
     logout_user()
 
@@ -193,6 +221,7 @@ def confirm_login():
     if not pending_user_id or not pending_created_at:
 
         flash("No pending login request found.", "warning")
+
         return redirect(url_for("auth.login"))
 
     # Pending confirmation expires after 5 minutes.
@@ -201,7 +230,11 @@ def confirm_login():
         session.pop("pending_login_user_id", None)
         session.pop("pending_login_created_at", None)
 
-        flash("Login confirmation expired. Please login again.", "warning")
+        flash(
+            "Login confirmation expired. Please login again.",
+            "warning",
+        )
+
         return redirect(url_for("auth.login"))
 
     if form.validate_on_submit():
@@ -212,30 +245,40 @@ def confirm_login():
             session.pop("pending_login_user_id", None)
             session.pop("pending_login_created_at", None)
 
-            flash("Login cancelled. Existing session remains active.", "info")
+            flash(
+                "Login cancelled. Existing session remains active.",
+                "info",
+            )
 
             return redirect(url_for("auth.login"))
 
         if form.confirm.data:
 
-            user = User.query.get(pending_user_id)
+            user = db.session.get(User, pending_user_id)
 
             if not user or user.status != "Active":
 
                 session.pop("pending_login_user_id", None)
                 session.pop("pending_login_created_at", None)
 
-                flash("Account is unavailable. Please login again.", "danger")
+                flash(
+                    "Account is unavailable. Please login again.",
+                    "danger",
+                )
+
                 return redirect(url_for("auth.login"))
 
-            # Generate and activate the new session.
+            # Generate a new session token.
             token = generate_session_token()
 
-            activate_session(user, token)
+            # Explicitly replace the previous active session.
+            replace_active_session(user, token)
 
+            # Clear pending confirmation data.
             session.pop("pending_login_user_id", None)
             session.pop("pending_login_created_at", None)
 
+            # Complete login.
             login_user(user)
 
             session.permanent = True
@@ -243,12 +286,21 @@ def confirm_login():
 
             if user.must_change_password:
 
-                flash("You must change your password before continuing.", "warning")
+                flash(
+                    "You must change your password before continuing.",
+                    "warning",
+                )
 
                 return redirect(url_for("auth.change_password"))
 
-            flash("Previous session terminated. Login successful.", "success")
+            flash(
+                "Previous session terminated. Login successful.",
+                "success",
+            )
 
             return redirect(url_for("dashboard.dashboard"))
 
-    return render_template("auth/confirm_login.html", form=form)
+    return render_template(
+        "auth/confirm_login.html",
+        form=form,
+    )

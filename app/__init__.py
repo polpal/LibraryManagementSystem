@@ -1,10 +1,11 @@
-from flask import Flask
+from flask import Flask, flash
 from config import Config
 from .models import db
 from .models import User, Menu, RoleMenu
 from flask_wtf import CSRFProtect
 from app.utils.logger import logger
-from flask_login import LoginManager, current_user
+from .utils.session_manager import is_session_valid
+from flask_login import LoginManager, current_user, logout_user
 from flask_migrate import Migrate
 
 csrf = CSRFProtect()
@@ -79,6 +80,21 @@ def create_app():
     def make_session_permanent():
 
         session.permanent = True
+
+        if current_user.is_authenticated:
+
+            browser_token = session.get("active_session_token")
+
+            if not is_session_valid(current_user, browser_token):
+
+                logout_user()
+
+                session.pop("active_session_token", None)
+
+                flash(
+                    "Your session has expired or has been terminated. Please login again.",
+                    "warning",
+                )
 
     @app.context_processor
     def inject_user_menus():
