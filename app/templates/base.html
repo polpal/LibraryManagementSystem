@@ -254,6 +254,32 @@
             <p class="mb-0">Library Management System</p>
         </footer>
         {% endif %}
+
+        {% if current_user.is_authenticated %}
+        <!-- Socket.IO Client -->
+        <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+
+        <script>
+            const socket = io();
+
+            socket.on("connect", function () {
+                console.log("Connected to Socket.IO server:", socket.id);
+            });
+
+            socket.on("disconnect", function () {
+                console.log("Disconnected from Socket.IO server");
+            });
+
+            socket.on("session_terminated", function (data) {
+
+                alert(data.message);
+
+                window.location.href = "{{ url_for('auth.login') }}";
+
+            });
+        </script>
+        {% endif %}
+
         <!-- jQuery -->
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 

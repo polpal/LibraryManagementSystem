@@ -17,6 +17,8 @@ from flask_login import (
     current_user,
 )
 
+from ..extensions import socketio
+
 from werkzeug.security import check_password_hash
 
 from ..models import User, db
@@ -267,12 +269,24 @@ def confirm_login():
                 )
 
                 return redirect(url_for("auth.login"))
+            # Capture the previous active session token.
+            old_token = user.active_session_token
 
             # Generate a new session token.
             token = generate_session_token()
 
             # Explicitly replace the previous active session.
             replace_active_session(user, token)
+
+            # Notify the previous browser that its session was terminated.
+            if old_token:
+                socketio.emit(
+                    "session_terminated",
+                    {
+                        "message": "Your session has been terminated because you logged in from another browser."
+                    },
+                    to=f"session:{old_token}",
+                )
 
             # Clear pending confirmation data.
             session.pop("pending_login_user_id", None)

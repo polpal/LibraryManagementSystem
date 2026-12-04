@@ -13,7 +13,7 @@ login_manager = LoginManager()
 from .models import User
 from .routes.auth_routes import auth_bp
 from flask import session
-from .extensions import mail
+from .extensions import mail, socketio
 
 migrate = Migrate()
 
@@ -26,6 +26,8 @@ def load_user(user_id):
 def create_app():
 
     app = Flask(__name__)
+    from . import socket_events
+
     app.config.from_object(Config)
     app.config["TEMPLATES_AUTO_RELOAD"] = True
     logger.info("Application started")
@@ -33,6 +35,7 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
     mail.init_app(app)
+    socketio.init_app(app)
     csrf.init_app(app)
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
