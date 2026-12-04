@@ -72,6 +72,71 @@ h1 {
     );
 }
 
+/* ==============================
+   Authenticated Navbar
+   ============================== */
+
+.authenticated-navbar .container {
+    position: relative;
+    margin-top: 0;
+    min-height: 60px;
+}
+
+@media (min-width: 992px) {
+    .authenticated-navbar .container {
+        max-width: 100%;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .authenticated-navbar .navbar-brand {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        margin-right: 0;
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .authenticated-navbar .navbar-brand img {
+        position: absolute;
+        right: 100%;
+        margin-right: 12px !important;
+    }
+}
+
+/* ==============================
+   Logout Button
+   ============================== */
+
+.navbar .logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    margin: 6px 10px;
+    padding: 10px 20px;
+    background-color: #dc3545;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.navbar .logout-btn:hover,
+.navbar .logout-btn:focus {
+    background-color: #bb2d3b;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(220, 53, 69, 0.3);
+}
+
+.navbar .logout-btn i {
+    font-size: 1.1rem;
+}
 
 /* ==============================
    Footer
