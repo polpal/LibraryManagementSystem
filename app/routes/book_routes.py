@@ -3,25 +3,25 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from ..models import Book, BookCategory
 from .. import db
 from ..forms.book_form import BookForm
-from flask_login import login_required
+from flask_login import login_required, current_user
+from app.utils.decorators import role_required
 
 book_bp = Blueprint("book", __name__)
 
 
 @book_bp.route("/books")
 @login_required
+@role_required("Admin", "Librarian", "Member")
 def books():
 
     books = Book.query.all()
 
-    return render_template(
-        "books.html",
-        books=books
-    )
-    
- 
+    return render_template("books.html", books=books)
+
+
 @book_bp.route("/add-book", methods=["GET", "POST"])
 @login_required
+@role_required("Admin", "Librarian")
 def add_book():
 
     if request.method == "POST":
@@ -31,9 +31,7 @@ def add_book():
         author = request.form.get("author")
         publisher = request.form.get("publisher")
         category_id = request.form.get("category_id")
-        existing_book = Book.query.filter_by(
-            accession_no=accession_no
-        ).first()
+        existing_book = Book.query.filter_by(accession_no=accession_no).first()
 
         if existing_book:
             flash("Accession Number already exists.", "danger")
@@ -44,8 +42,8 @@ def add_book():
             book_name=book_name,
             author=author,
             publisher=publisher,
-           category_id=category_id,
-            status="Available"
+            category_id=category_id,
+            status="Available",
         )
 
         db.session.add(new_book)
@@ -54,27 +52,22 @@ def add_book():
         flash("Book added successfully.", "success")
 
         return redirect(url_for("book.books"))
-    categories = BookCategory.query.filter_by(status="Active"
-).all()
-    return render_template(
-    "add_book.html",
-    categories=categories
-)   
+    categories = BookCategory.query.filter_by(status="Active").all()
+    return render_template("add_book.html", categories=categories)
+
 
 @book_bp.route("/books/edit/<int:book_id>", methods=["GET", "POST"])
 @login_required
+@role_required("Admin", "Librarian")
 def edit_book(book_id):
 
     book = Book.query.get_or_404(book_id)
 
-    form = BookForm(
-        book_id=book.id,
-        obj=book
-    )
+    form = BookForm(book_id=book.id, obj=book)
     form.category_id.choices = [
-    (category.id, category.name)
-    for category in BookCategory.query.filter_by(status="Active").all()
-]
+        (category.id, category.name)
+        for category in BookCategory.query.filter_by(status="Active").all()
+    ]
     if form.validate_on_submit():
 
         book.accession_no = form.accession_no.data.strip()
@@ -85,17 +78,8 @@ def edit_book(book_id):
 
         db.session.commit()
 
-        flash(
-            "Book updated successfully.",
-            "success"
-        )
+        flash("Book updated successfully.", "success")
 
-        return redirect(
-            url_for("book.books")
-        )
+        return redirect(url_for("book.books"))
 
-    return render_template(
-        "edit_book.html",
-        form=form,
-        book=book
-    )
+    return render_template("edit_book.html", form=form, book=book)

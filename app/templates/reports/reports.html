@@ -1,7 +1,9 @@
-{% extends "base.html" %} {% block title %}Library Reports{% endblock %} {% block content %}
+{% extends "base.html" %} {% block title %} {{ "My Reports" if current_user.role == "Member" else
+"Library Reports" }} {% endblock %} {% block content %} {% set is_member = current_user.role ==
+"Member" %}
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Library Reports</h2>
+    <h2>{{ "My Reports" if is_member else "Library Reports" }}</h2>
 </div>
 
 <!-- Report Summary Cards -->
@@ -10,7 +12,9 @@
     <div class="col-md-4">
         <div class="card border-primary shadow-sm h-100">
             <div class="card-body">
-                <h6 class="text-muted">Currently Issued</h6>
+                <h6 class="text-muted">
+                    {{ "My Issued Books" if is_member else "Currently Issued" }}
+                </h6>
                 <h2 class="text-primary mb-0">{{ summary.total_issued }}</h2>
             </div>
         </div>
@@ -19,7 +23,9 @@
     <div class="col-md-4">
         <div class="card border-danger shadow-sm h-100">
             <div class="card-body">
-                <h6 class="text-muted">Overdue Books</h6>
+                <h6 class="text-muted">
+                    {{ "My Overdue Books" if is_member else "Overdue Books" }}
+                </h6>
                 <h2 class="text-danger mb-0">{{ summary.total_overdue }}</h2>
             </div>
         </div>
@@ -28,7 +34,9 @@
     <div class="col-md-4">
         <div class="card border-success shadow-sm h-100">
             <div class="card-body">
-                <h6 class="text-muted">Books Issued Today</h6>
+                <h6 class="text-muted">
+                    {{ "My Books Issued Today" if is_member else "Books Issued Today" }}
+                </h6>
                 <h2 class="text-success mb-0">{{ summary.issued_today }}</h2>
             </div>
         </div>
@@ -46,47 +54,45 @@
         </h5>
 
         <div class="btn-group" role="group">
-
-    <!-- CSV Export -->
-    <a
-        href="{{ url_for(
+            <!-- CSV Export -->
+            <a
+                href="{{ url_for(
             'report.export_report_csv',
             report_type=report_type,
             start_date=start_date.isoformat(),
             end_date=end_date.isoformat()
         ) }}"
-        class="btn btn-success btn-sm"
-    >
-        <i class="bi bi-filetype-csv"></i> CSV
-    </a>
+                class="btn btn-success btn-sm"
+            >
+                <i class="bi bi-filetype-csv"></i> CSV
+            </a>
 
-    <!-- Excel Export -->
-    <a
-        href="{{ url_for(
+            <!-- Excel Export -->
+            <a
+                href="{{ url_for(
             'report.export_report_excel',
             report_type=report_type,
             start_date=start_date.isoformat(),
             end_date=end_date.isoformat()
         ) }}"
-        class="btn btn-primary btn-sm"
-    >
-        <i class="bi bi-file-earmark-excel"></i> Excel
-    </a>
+                class="btn btn-primary btn-sm"
+            >
+                <i class="bi bi-file-earmark-excel"></i> Excel
+            </a>
 
-    <!-- PDF Export -->
-    <a
-        href="{{ url_for(
+            <!-- PDF Export -->
+            <a
+                href="{{ url_for(
             'report.export_report_pdf',
             report_type=report_type,
             start_date=start_date.isoformat(),
             end_date=end_date.isoformat()
         ) }}"
-        class="btn btn-danger btn-sm"
-    >
-        <i class="bi bi-file-earmark-pdf"></i> PDF
-    </a>
-
-</div>
+                class="btn btn-danger btn-sm"
+            >
+                <i class="bi bi-file-earmark-pdf"></i> PDF
+            </a>
+        </div>
     </div>
 
     <div class="card-body">
@@ -96,46 +102,24 @@
                     <label class="form-label">Select Report</label>
 
                     <select name="report_type" class="form-select" required>
-                        <option value="issued" {% if report_type=="issued" %}selected{% endif %}>
-                            Currently Issued Books
-                        </option>
 
-                        <option
-                            value="overdue"
-                            {%
-                            if
-                            report_type=="overdue"
-                            %}selected{%
-                            endif
-                            %}
-                        >
-                            Overdue Books
-                        </option>
+    <option value="issued" {{ "selected" if report_type == "issued" else "" }}>
+        Currently Issued Books
+    </option>
 
-                        <option
-                            value="returned"
-                            {%
-                            if
-                            report_type == "returned"
-                            %}selected{%
-                            endif
-                            %}
-                        >
-                            Returned Books
-                        </option>
+    <option value="overdue" {{ "selected" if report_type == "overdue" else "" }}>
+        Overdue Books
+    </option>
 
-                        <option
-                            value="history"
-                            {%
-                            if
-                            report_type=="history"
-                            %}selected{%
-                            endif
-                            %}
-                        >
-                            Issue History
-                        </option>
-                    </select>
+    <option value="returned" {{ "selected" if report_type == "returned" else "" }}>
+        Returned Books
+    </option>
+
+    <option value="history" {{ "selected" if report_type == "history" else "" }}>
+        Issue History
+    </option>
+
+</select>
                 </div>
 
                 <div class="col-md-3">
@@ -183,14 +167,22 @@
 
     <div class="card-body">
         <div class="table-responsive">
-            <table class="library-table table table-bordered table-striped table-hover">
+            <table
+                id="reportsTable"
+                class="library-table table table-bordered table-striped table-hover"
+                data-empty-message="No records found for the selected report and date range."
+            >
                 <thead class="table-dark">
                     <tr>
                         <th>Transaction No.</th>
                         <th>Accession No.</th>
                         <th>Book Name</th>
+
+                        {% if not is_member %}
                         <th>Member No.</th>
                         <th>Member Name</th>
+                        {% endif %}
+
                         <th>Issue Date</th>
                         <th>Due Date</th>
                         <th>Return Date</th>
@@ -204,19 +196,15 @@
                         <td>{{ transaction.transaction_no }}</td>
                         <td>{{ transaction.book.accession_no }}</td>
                         <td>{{ transaction.book.book_name }}</td>
+
+                        {% if not is_member %}
                         <td>{{ transaction.member.member_no }}</td>
                         <td>{{ transaction.member.name }}</td>
+                        {% endif %}
+
                         <td>{{ transaction.issue_date }}</td>
                         <td>{{ transaction.due_date }}</td>
                         <td>{{ transaction.return_date or "-" }}</td>
-                    </tr>
-
-                    {% else %}
-
-                    <tr>
-                        <td colspan="8" class="text-center text-muted">
-                            No records found for the selected report and date range.
-                        </td>
                     </tr>
 
                     {% endfor %}

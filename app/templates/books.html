@@ -1,9 +1,14 @@
-{% extends "base.html" %} {% block title %} Books {% endblock %} {% block content %}
+{% extends "base.html" %} {% block title %} Books {% endblock %} {% block content %} {% set
+can_manage_books = current_user.role in ["Admin", "Librarian"] %}
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Books</h2>
 
+    {% if can_manage_books %}
+
     <a href="{{ url_for('book.add_book') }}" class="btn btn-primary"> Add Book </a>
+
+    {% endif %}
 </div>
 
 <!-- =========================
@@ -19,23 +24,21 @@
         <thead class="table-dark">
             <tr>
                 <th>Accession No.</th>
-
                 <th>Serial No.</th>
-
                 <th>Book Name</th>
-
                 <th>Author</th>
                 <th>Publisher</th>
-
                 <th>Category</th>
-
                 <th>Status</th>
+
+                {% if can_manage_books %}
                 <th>Action</th>
+                {% endif %}
             </tr>
         </thead>
 
         <tbody>
-            {% if books %} {% for book in books %}
+            {% for book in books %}
 
             <tr>
                 <td>{{ book.accession_no }}</td>
@@ -45,6 +48,7 @@
                 <td>{{ book.book_name }}</td>
 
                 <td>{{ book.author }}</td>
+
                 <td>{{ book.publisher }}</td>
 
                 <td>{{ book.category.name if book.category else "" }}</td>
@@ -54,12 +58,19 @@
 
                     <span class="badge bg-success"> Available </span>
 
-                    {% else %}
+                    {% elif book.status == "Issued" %}
 
                     <span class="badge bg-danger"> Issued </span>
 
+                    {% else %}
+
+                    <span class="badge bg-secondary"> {{ book.status }} </span>
+
                     {% endif %}
                 </td>
+
+                {% if can_manage_books %}
+
                 <td>
                     <a
                         href="{{ url_for('book.edit_book', book_id=book.id) }}"
@@ -68,17 +79,13 @@
                         Edit
                     </a>
                 </td>
+
+                {% endif %}
             </tr>
 
-            {% endfor %} {% else %}
-
-            <tr>
-                <td colspan="6" class="text-center">No books available.</td>
-            </tr>
-
-            {% endif %}
+            {% endfor %}
         </tbody>
     </table>
 </div>
 
-{% endblock %} ```
+{% endblock %}

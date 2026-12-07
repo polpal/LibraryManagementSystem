@@ -67,23 +67,37 @@ pdfmetrics.registerFont(
 )
 
 
-def get_issued_books_report():
-    """Return all transactions for books that have not been returned."""
+def _get_report_query(member_id=None):
+    """Return a transaction query with optional member filtering."""
+
+    query = Transaction.query
+
+    if member_id is not None:
+
+        query = query.filter(Transaction.member_id == member_id)
+
+    return query
+
+
+def get_issued_books_report(member_id=None):
+    """Return active issued transactions with optional member filtering."""
 
     return (
-        Transaction.query.filter(Transaction.return_date.is_(None))
+        _get_report_query(member_id)
+        .filter(Transaction.return_date.is_(None))
         .order_by(Transaction.due_date.asc())
         .all()
     )
 
 
-def get_overdue_books_report():
-    """Return active transactions whose due date has passed."""
+def get_overdue_books_report(member_id=None):
+    """Return overdue transactions with optional member filtering."""
 
     today = date.today()
 
     return (
-        Transaction.query.filter(
+        _get_report_query(member_id)
+        .filter(
             Transaction.return_date.is_(None),
             Transaction.due_date < today,
         )
@@ -92,19 +106,21 @@ def get_overdue_books_report():
     )
 
 
-def get_report_summary():
-    """Return summary counts for the library reports."""
+def get_report_summary(member_id=None):
+    """Return report summary with optional member filtering."""
 
     today = date.today()
 
-    total_issued = Transaction.query.filter(Transaction.return_date.is_(None)).count()
+    query = _get_report_query(member_id)
 
-    total_overdue = Transaction.query.filter(
+    total_issued = query.filter(Transaction.return_date.is_(None)).count()
+
+    total_overdue = query.filter(
         Transaction.return_date.is_(None),
         Transaction.due_date < today,
     ).count()
 
-    issued_today = Transaction.query.filter(Transaction.issue_date == today).count()
+    issued_today = query.filter(Transaction.issue_date == today).count()
 
     return {
         "total_issued": total_issued,
@@ -113,10 +129,15 @@ def get_report_summary():
     }
 
 
-def get_filtered_report(report_type, start_date, end_date):
-    """Return report transactions filtered by report type and date range."""
+def get_filtered_report(
+    report_type,
+    start_date,
+    end_date,
+    member_id=None,
+):
+    """Return transactions filtered by report type, dates and member."""
 
-    query = Transaction.query
+    query = _get_report_query(member_id)
 
     if report_type == "issued":
 
@@ -161,6 +182,7 @@ def get_filtered_report(report_type, start_date, end_date):
         query = query.order_by(Transaction.issue_date.desc())
 
     else:
+
         raise ValueError("Invalid report type.")
 
     return query.all()

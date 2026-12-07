@@ -1,58 +1,58 @@
 {% extends "base.html" %} {% block title %} My Books {% endblock %} {% block content %}
 
-<h3 class="mb-4">My Books</h3>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My Books</h2>
+</div>
 
-<div class="card shadow-sm">
-    <div class="card-body">
-        {% if transactions %}
+<!-- =========================
+     My Books Table
+========================== -->
 
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Book</th>
-                    <th>Issue Date</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+<div class="table-responsive">
+    <table
+        id="myBooksTable"
+        class="library-table table table-bordered table-striped table-hover"
+        data-empty-message="You do not have any borrowing records."
+    >
+        <thead class="table-dark">
+            <tr>
+                <th>Book Name</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
 
-            <tbody>
-                {% for transaction in transactions %}
+        <tbody>
+            {% for transaction in transactions %}
 
-                <tr>
-                    <td>{{ transaction.book.book_name }}</td>
+            <tr>
+                <td>{{ transaction.book.book_name }}</td>
 
-                    <td>{{ transaction.issue_date }}</td>
+                <td>{{ transaction.issue_date }}</td>
 
-                    <td>{{ transaction.due_date }}</td>
+                <td>{{ transaction.due_date }}</td>
 
-                    <td>
-                        {% if transaction.return_date %}
+                <td>
+                    {% if transaction.return_date %}
 
-                        <span class="badge bg-success">Returned</span>
+                    <span class="badge bg-success">Returned</span>
 
-                        {% elif transaction.due_date < today %}
+                    {% elif transaction.due_date < today %}
 
-                        <span class="badge bg-danger">Overdue</span>
+                    <span class="badge bg-danger">Overdue</span>
 
-                        {% else %}
+                    {% else %}
 
-                        <span class="badge bg-primary">Issued</span>
+                    <span class="badge bg-primary">Issued</span>
 
-                        {% endif %}
-                    </td>
-                </tr>
+                    {% endif %}
+                </td>
+            </tr>
 
-                {% endfor %}
-            </tbody>
-        </table>
-
-        {% else %}
-
-        <div class="alert alert-info mb-0">You do not have any issued books currently.</div>
-
-        {% endif %}
-    </div>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 
 {% endblock %}

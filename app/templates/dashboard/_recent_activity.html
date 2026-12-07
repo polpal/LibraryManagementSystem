@@ -1,5 +1,5 @@
 <div class="card shadow-sm mt-5 dashboard-transactions">
-    <div class="card-header">
+    <div class="card-header text-center">
         <h5 class="mb-0">
             {% if current_user.role == "Member" %} My Recent Activity {% else %} Recent Transactions
             {% endif %}
@@ -7,44 +7,44 @@
     </div>
 
     <div class="card-body">
-        {% if recent_transactions %}
+        <div class="table-responsive">
+            <table
+                id="recentActivityTable"
+                class="library-table table table-bordered table-striped table-hover"
+                data-empty-message="No recent transactions found."
+            >
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center">Transaction No.</th>
 
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Transaction No</th>
-                    <th>Book</th>
-                    {% if current_user.role != "Member" %}
-                    <th>Member</th>
-                    {% endif %}
+                        <th class="text-center">Book Name</th>
 
-                    <th>Issue Date</th>
-                </tr>
-            </thead>
+                        {% if current_user.role != "Member" %}
+                        <th class="text-center">Member</th>
+                        {% endif %}
 
-            <tbody>
-                {% for transaction in recent_transactions %}
+                        <th class="text-center">Issue Date</th>
+                    </tr>
+                </thead>
 
-                <tr>
-                    <td>{{ transaction.transaction_no }}</td>
+                <tbody>
+                    {% for transaction in recent_transactions %}
 
-                    <td>{{ transaction.book.book_name }}</td>
+                    <tr>
+                        <td>{{ transaction.transaction_no }}</td>
 
-                    {% if current_user.role != "Member" %}
-                    <td>{{ transaction.member.name }}</td>
-                    {% endif %}
+                        <td>{{ transaction.book.book_name }}</td>
 
-                    <td>{{ transaction.issue_date }}</td>
-                </tr>
+                        {% if current_user.role != "Member" %}
+                        <td>{{ transaction.member.name }}</td>
+                        {% endif %}
 
-                {% endfor %}
-            </tbody>
-        </table>
+                        <td>{{ transaction.issue_date }}</td>
+                    </tr>
 
-        {% else %}
-
-        <p class="text-muted">No recent transactions found.</p>
-
-        {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

@@ -8,33 +8,55 @@ from flask import (
     Response,
     redirect,
     url_for,
+    send_file,
+    abort,
 )
-from flask_login import login_required
-from flask import Response
-from app.services.report_service import generate_report_csv
-from flask import send_file
-from app.services.report_service import generate_report_excel
+
+from flask_login import login_required, current_user
 
 from app.utils.decorators import role_required
+
 from app.services.report_service import (
     get_issued_books_report,
     get_overdue_books_report,
     get_report_summary,
     get_filtered_report,
+    generate_report_csv,
+    generate_report_excel,
     generate_report_pdf,
 )
 
 report_bp = Blueprint("report", __name__, url_prefix="/reports")
 
 
+def _get_report_member_id():
+    """Determine the permitted report scope for the current user."""
+
+    if not current_user.is_authenticated:
+        abort(401)
+
+    if current_user.role in ("Admin", "Librarian"):
+        return None
+
+    if current_user.role == "Member":
+
+        if current_user.member is None:
+            abort(403)
+
+        return current_user.member.id
+
+    abort(403)
+
+
 @report_bp.route("/")
 @login_required
-@role_required("Admin", "Librarian")
+@role_required("Admin", "Librarian", "Member")
 def reports():
+
+    member_id = _get_report_member_id()
 
     today = date.today()
 
-    # Default date range: first day of this month to today.
     default_start_date = today.replace(day=1)
 
     report_type = request.args.get("report_type", "issued")
@@ -42,6 +64,7 @@ def reports():
     end_date_value = request.args.get("end_date")
 
     try:
+
         start_date = (
             date.fromisoformat(start_date_value)
             if start_date_value
@@ -57,6 +80,7 @@ def reports():
             report_type,
             start_date,
             end_date,
+            member_id=member_id,
         )
 
     except ValueError as error:
@@ -71,14 +95,15 @@ def reports():
             report_type,
             start_date,
             end_date,
+            member_id=member_id,
         )
 
-    # Overall library summary.
-    summary = get_report_summary()
+    # Retrieve summary according to the permitted report scope.
+    summary = get_report_summary(member_id=member_id)
 
-    # Retain existing data while the template is being upgraded.
-    issued_books = get_issued_books_report()
-    overdue_books = get_overdue_books_report()
+    issued_books = get_issued_books_report(member_id=member_id)
+
+    overdue_books = get_overdue_books_report(member_id=member_id)
 
     return render_template(
         "reports/reports.html",
@@ -94,9 +119,9 @@ def reports():
 
 @report_bp.route("/export/csv")
 @login_required
-@role_required("Admin", "Librarian")
+@role_required("Admin", "Librarian", "Member")
 def export_report_csv():
-
+    member_id = _get_report_member_id()
     today = date.today()
 
     default_start_date = today.replace(day=1)
@@ -122,6 +147,7 @@ def export_report_csv():
             report_type,
             start_date,
             end_date,
+            member_id=member_id,
         )
 
     except ValueError as error:
@@ -143,9 +169,9 @@ def export_report_csv():
 
 @report_bp.route("/export/excel")
 @login_required
-@role_required("Admin", "Librarian")
+@role_required("Admin", "Librarian", "Member")
 def export_report_excel():
-
+    member_id = _get_report_member_id()
     today = date.today()
 
     default_start_date = today.replace(day=1)
@@ -171,6 +197,7 @@ def export_report_excel():
             report_type,
             start_date,
             end_date,
+            member_id=member_id,
         )
 
     except ValueError as error:
@@ -195,9 +222,9 @@ def export_report_excel():
 
 @report_bp.route("/export/pdf")
 @login_required
-@role_required("Admin", "Librarian")
+@role_required("Admin", "Librarian", "Member")
 def export_report_pdf():
-
+    member_id = _get_report_member_id()
     today = date.today()
 
     default_start_date = today.replace(day=1)
@@ -223,6 +250,7 @@ def export_report_pdf():
             report_type,
             start_date,
             end_date,
+            member_id=member_id,
         )
 
     except ValueError as error:

@@ -21,7 +21,7 @@ with app.app_context():
             "active_prefix": "book",
             "icon": "bi-book",
             "order": 2,
-            "roles": ["Admin", "Librarian"],
+            "roles": ["Admin", "Librarian", "Member"],
         },
         {
             "name": "Members",
@@ -77,14 +77,14 @@ with app.app_context():
             "active_prefix": "report",
             "icon": "bi-file-earmark-bar-graph",
             "order": 9,
-            "roles": ["Admin", "Librarian"],
+            "roles": ["Admin", "Librarian", "Member"],
         },
         {
             "name": "My Books",
             "endpoint": "member.my_books",
             "active_prefix": "member.my_books",
             "icon": "bi-book",
-            "order": 2,
+            "order": 3,
             "roles": ["Member"],
         },
     ]

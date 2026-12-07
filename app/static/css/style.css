@@ -146,3 +146,9 @@ h1 {
     background-color: #0a58ca;
 }
 
+/* Center all library table headings and content */
+.library-table thead th,
+.library-table tbody td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
