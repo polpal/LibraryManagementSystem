@@ -12,3 +12,4 @@ from .menu import Menu
 from .role_menu import RoleMenu
 from .system_setting import SystemSetting
 from .user_session import UserSession
+from .number_sequence import NumberSequence

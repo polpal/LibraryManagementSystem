@@ -5,6 +5,7 @@ from .. import db
 from ..forms.book_form import BookForm
 from flask_login import login_required, current_user
 from app.utils.decorators import role_required
+from app.utils.notification_manager import notify_dashboard_update
 
 book_bp = Blueprint("book", __name__)
 
@@ -49,6 +50,9 @@ def add_book():
         db.session.add(new_book)
         db.session.commit()
 
+        # Notify connected staff dashboards
+        notify_dashboard_update()
+
         flash("Book added successfully.", "success")
 
         return redirect(url_for("book.books"))
@@ -77,6 +81,9 @@ def edit_book(book_id):
         book.publisher = form.publisher.data.strip()
 
         db.session.commit()
+
+        # Notify connected staff dashboards
+        notify_dashboard_update()
 
         flash("Book updated successfully.", "success")
 

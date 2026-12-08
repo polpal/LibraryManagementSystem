@@ -6,6 +6,15 @@ class UserSession(db.Model):
 
     __tablename__ = "user_sessions"
 
+    __table_args__ = (
+        db.Index(
+            "uq_one_active_session_per_user",
+            "user_id",
+            unique=True,
+            sqlite_where=db.text("is_active = 1"),
+        ),
+    )
+
     id = db.Column(db.Integer, primary_key=True)
 
     user_id = db.Column(

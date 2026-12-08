@@ -22,9 +22,16 @@ def handle_connect():
         )
         return False
 
+    # Join private session room
     room = f"session:{browser_token}"
-
     join_room(room)
+
+    # Join role-based notification room
+    if current_user.role in ("Admin", "Librarian", "Member"):
+        join_room(f"role:{current_user.role}")
+
+    # Join private user notification room
+    join_room(f"user:{current_user.id}")
 
     logger.info(
         "Socket.IO connected for user ID: %s",

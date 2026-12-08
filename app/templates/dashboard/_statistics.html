@@ -1,0 +1,3 @@
+{% if current_user.role == "Admin" %} {% include "dashboard/_admin_dashboard.html" %} {% elif
+current_user.role == "Librarian" %} {% include "dashboard/_librarian_dashboard.html" %} {% elif
+current_user.role == "Member" %} {% include "dashboard/_member_dashboard.html" %} {% endif %}
