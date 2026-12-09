@@ -6,6 +6,9 @@ from ..forms.book_form import BookForm
 from flask_login import login_required, current_user
 from app.utils.decorators import role_required
 from app.utils.notification_manager import notify_dashboard_update
+from app.services.number_sequence_service import get_next_number
+from sqlalchemy.exc import SQLAlchemyError
+from app.utils.logger import logger
 
 book_bp = Blueprint("book", __name__)
 
@@ -38,20 +41,35 @@ def add_book():
             flash("Accession Number already exists.", "danger")
             return redirect(url_for("book.add_book"))
 
-        new_book = Book(
-            accession_no=accession_no,
-            book_name=book_name,
-            author=author,
-            publisher=publisher,
-            category_id=category_id,
-            status="Available",
-        )
+        try:
 
-        db.session.add(new_book)
-        db.session.commit()
+            serial_no = str(get_next_number("BOOK_SERIAL"))
 
-        # Notify connected staff dashboards
-        notify_dashboard_update()
+            new_book = Book(
+                accession_no=accession_no,
+                serial_no=serial_no,
+                book_name=book_name,
+                author=author,
+                publisher=publisher,
+                category_id=category_id,
+                status="Available",
+            )
+
+            db.session.add(new_book)
+            db.session.commit()
+
+        except (SQLAlchemyError, ValueError):
+
+            db.session.rollback()
+
+            logger.exception("Failed to add book: %s", accession_no)
+
+            flash("Unable to add book. Please try again.", "danger")
+
+            return redirect(url_for("book.add_book"))
+
+        # Notify all connected dashboards
+        notify_dashboard_update(include_members=True)
 
         flash("Book added successfully.", "success")
 

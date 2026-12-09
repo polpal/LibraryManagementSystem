@@ -2,7 +2,11 @@ from app.extensions import socketio
 from app.utils.logger import logger
 
 
-def notify_dashboard_update(user_id=None, admin_only=False):
+def notify_dashboard_update(
+    user_id=None,
+    admin_only=False,
+    include_members=False,
+):
     """
     Notify connected clients to refresh their dashboards.
 
@@ -10,13 +14,19 @@ def notify_dashboard_update(user_id=None, admin_only=False):
 
     If user_id is provided, also notify that specific user.
 
+    If include_members is True, notify all members.
+
     If admin_only is True, notify only administrators.
     """
 
     rooms = ["role:Admin"]
 
     if not admin_only:
+
         rooms.append("role:Librarian")
+
+        if include_members:
+            rooms.append("role:Member")
 
         if user_id is not None:
             rooms.append(f"user:{user_id}")

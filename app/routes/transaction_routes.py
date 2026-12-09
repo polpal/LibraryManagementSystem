@@ -11,12 +11,14 @@ from ..services.transaction_service import (
     return_book,
     reissue_book,
 )
+from app.utils.decorators import role_required
 
 transaction_bp = Blueprint("transaction", __name__)
 
 
 @transaction_bp.route("/issued-books")
 @login_required
+@role_required("Admin", "Librarian")
 def issued_books():
 
     transactions = Transaction.query.filter_by(return_date=None).all()
@@ -26,6 +28,7 @@ def issued_books():
 
 @transaction_bp.route("/transactions")
 @login_required
+@role_required("Admin", "Librarian")
 def transactions():
 
     transactions = Transaction.query.order_by(Transaction.transaction_no.desc()).all()
@@ -45,6 +48,7 @@ def transactions():
 
 @transaction_bp.route("/issue", methods=["GET", "POST"])
 @login_required
+@role_required("Admin", "Librarian")
 def issue_book():
 
     form = IssueBookForm()
@@ -81,6 +85,7 @@ def issue_book():
 
 @transaction_bp.route("/return/<int:transaction_no>")
 @login_required
+@role_required("Admin", "Librarian")
 def return_book_route(transaction_no):
 
     success, message = return_book(transaction_no)
@@ -93,6 +98,7 @@ def return_book_route(transaction_no):
 
 @transaction_bp.route("/reissue/<int:transaction_no>", methods=["GET", "POST"])
 @login_required
+@role_required("Admin", "Librarian")
 def reissue_book_route(transaction_no):
 
     transaction = Transaction.query.filter_by(transaction_no=transaction_no).first()

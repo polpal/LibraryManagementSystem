@@ -3,6 +3,7 @@ from datetime import date, timedelta
 from app.models import db, Book, Member, Transaction
 from app.services.settings_service import get_int_setting
 from app.utils.logger import logger
+from app.utils.notification_manager import notify_dashboard_update
 
 
 def issue_book_to_member(member_id, book_id):
@@ -79,7 +80,7 @@ def issue_book_to_member(member_id, book_id):
 
         logger.exception("Error while issuing book")
         return False, "Database error occurred."
-
+    notify_dashboard_update(include_members=True)
     return True, "Book issued successfully."
 
 
@@ -116,12 +117,15 @@ def return_book(transaction_no):
             f"member_no={transaction.member.member_no}, "
             f"accession_no={transaction.book.accession_no}"
         )
-        return True, "Book returned successfully."
     except Exception:
 
         db.session.rollback()
         logger.exception("Database error during return_book")
-    return False, "Database error occurred."
+        return False, "Database error occurred."
+
+    notify_dashboard_update(include_members=True)
+
+    return True, "Book returned successfully."
 
 
 def reissue_book(transaction_no):
@@ -213,6 +217,7 @@ def reissue_book(transaction_no):
     book.status = "Issued"
 
     try:
+        previous_transaction.return_date = issue_date
         db.session.add(transaction)
         db.session.commit()
         logger.info(
@@ -222,9 +227,11 @@ def reissue_book(transaction_no):
             f"accession_no={book.accession_no}"
         )
 
-        return True, "Book reissued successfully."
-
     except Exception:
         db.session.rollback()
         logger.exception("Database error during reissue_book")
         return False, "Database error occurred."
+
+    notify_dashboard_update(user_id=member.user_id)
+
+    return True, "Book reissued successfully."

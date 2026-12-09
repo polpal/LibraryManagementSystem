@@ -1,14 +1,46 @@
 <div class="row g-3">
+    <!-- Total Books -->
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card card-books shadow-sm">
+            <div class="card-body">
+                <div class="card-icon">📚</div>
+
+                <h5>Total Books</h5>
+
+                <h2>{{ total_books }}</h2>
+
+                <p>Books in the library</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Books -->
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card card-available shadow-sm">
+            <div class="card-body">
+                <div class="card-icon">📖</div>
+
+                <h5>Available Books</h5>
+
+                <h2 id="available_books">{{ available_books }}</h2>
+
+                <p>Books available for issue</p>
+            </div>
+        </div>
+    </div>
+
     <!-- My Issued Books -->
 
-    <div class="col-md-6">
+    <div class="col-md-6 col-lg-3">
         <div class="card dashboard-card card-issued shadow-sm">
             <div class="card-body">
                 <div class="card-icon">📚</div>
 
                 <h5>My Issued Books</h5>
 
-                <h2>{{ my_issued_books }}</h2>
+                <h2 id="my_issued_books">{{ my_issued_books }}</h2>
 
                 <p>Books currently issued</p>
             </div>
@@ -17,14 +49,14 @@
 
     <!-- My Overdue Books -->
 
-    <div class="col-md-6">
+    <div class="col-md-6 col-lg-3">
         <div class="card dashboard-card card-overdue shadow-sm">
             <div class="card-body">
                 <div class="card-icon">⚠️</div>
 
                 <h5>My Overdue Books</h5>
 
-                <h2>{{ my_overdue_books }}</h2>
+                <h2 id="my_overdue_books">{{ my_overdue_books }}</h2>
 
                 <p>Books overdue for return</p>
             </div>

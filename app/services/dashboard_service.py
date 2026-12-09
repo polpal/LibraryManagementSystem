@@ -35,6 +35,8 @@ def get_member_dashboard_data(member_id):
 
     dashboard_data = {
         "is_member": True,
+        "total_books": Book.query.count(),
+        "available_books": Book.query.filter_by(status="Available").count(),
         "my_issued_books": 0,
         "my_overdue_books": 0,
         "recent_transactions": [],
