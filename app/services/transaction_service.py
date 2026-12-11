@@ -4,6 +4,10 @@ from app.models import db, Book, Member, Transaction
 from app.services.settings_service import get_int_setting
 from app.utils.logger import logger
 from app.utils.notification_manager import notify_dashboard_update
+from app.constants.book_status import BookStatus
+from app.services.book_status_service import (
+    is_valid_status_transition,
+)
 
 
 def issue_book_to_member(member_id, book_id):
@@ -22,7 +26,10 @@ def issue_book_to_member(member_id, book_id):
         logger.warning(f"Issue failed. Book not found. " f"book_id={book_id}")
         return False, "Book not found."
 
-    if book.status != "Available":
+    if not is_valid_status_transition(
+        book.status,
+        BookStatus.ISSUED,
+    ):
         logger.warning(f"Issue failed. Book is not available. " f"book_id={book_id}")
         return False, "Book is not available."
 
@@ -62,7 +69,7 @@ def issue_book_to_member(member_id, book_id):
         transaction_type="Issue",
     )
 
-    book.status = "Issued"
+    book.status = BookStatus.ISSUED
 
     try:
         db.session.add(transaction)
@@ -105,10 +112,26 @@ def return_book(transaction_no):
         )
         return False, "This book has already been returned."
 
+    if (
+        not is_valid_status_transition(
+            transaction.book.status,
+            BookStatus.AVAILABLE,
+        )
+        or transaction.book.status != BookStatus.ISSUED
+    ):
+
+        logger.warning(
+            f"Return failed. Invalid book status. "
+            f"transaction_no={transaction_no}, "
+            f"status={transaction.book.status}"
+        )
+
+        return False, "Book is not currently issued."
+
     try:
         transaction.return_date = date.today()
 
-        transaction.book.status = "Available"
+        transaction.book.status = BookStatus.AVAILABLE
 
         db.session.commit()
         logger.info(
@@ -164,7 +187,7 @@ def reissue_book(transaction_no):
         )
         return False, "Book not found."
 
-    if book.status != "Issued":
+    if book.status != BookStatus.ISSUED:
         logger.warning(
             f"Reissue failed. "
             f"Book is not currently issued. "
@@ -213,8 +236,6 @@ def reissue_book(transaction_no):
         due_date=due_date,
         transaction_type="Reissue",
     )
-
-    book.status = "Issued"
 
     try:
         previous_transaction.return_date = issue_date

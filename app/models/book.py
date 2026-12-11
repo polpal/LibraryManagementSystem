@@ -1,7 +1,16 @@
 from . import db
+from app.constants.book_status import BookStatus
 
 
 class Book(db.Model):
+
+    __table_args__ = (
+        db.CheckConstraint(
+            "status IN ('Available', 'Issued', 'Damaged', "
+            "'Lost', 'Withdrawn', 'Discarded')",
+            name="ck_book_valid_status",
+        ),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -19,4 +28,9 @@ class Book(db.Model):
 
     category = db.relationship("BookCategory", backref="books")
 
-    status = db.Column(db.String(20), default="Available")
+    status = db.Column(
+        db.String(20),
+        nullable=False,
+        default=BookStatus.AVAILABLE,
+        server_default=BookStatus.AVAILABLE,
+    )

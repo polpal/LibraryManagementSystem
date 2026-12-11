@@ -23,12 +23,16 @@ def load_user(user_id):
     return User.query.get(int(user_id))
 
 
-def create_app():
+def create_app(test_config=None):
 
     app = Flask(__name__)
     from . import socket_events
 
     app.config.from_object(Config)
+
+    if test_config is not None:
+        app.config.update(test_config)
+
     app.config["TEMPLATES_AUTO_RELOAD"] = True
     logger.info("Application started")
 
