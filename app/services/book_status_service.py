@@ -46,3 +46,45 @@ def is_valid_status_transition(current_status, new_status):
     )
 
     return new_status in allowed_statuses
+
+
+MANUAL_STATUS_TRANSITIONS = {
+    BookStatus.AVAILABLE: (
+        BookStatus.DAMAGED,
+        BookStatus.LOST,
+        BookStatus.WITHDRAWN,
+    ),
+    BookStatus.ISSUED: (),
+    BookStatus.DAMAGED: (
+        BookStatus.AVAILABLE,
+        BookStatus.WITHDRAWN,
+    ),
+    BookStatus.LOST: (
+        BookStatus.AVAILABLE,
+        BookStatus.WITHDRAWN,
+    ),
+    BookStatus.WITHDRAWN: (BookStatus.AVAILABLE,),
+    BookStatus.DISCARDED: (),
+}
+
+
+def get_allowed_manual_statuses(current_status):
+
+    allowed_statuses = MANUAL_STATUS_TRANSITIONS.get(current_status, ())
+
+    result = []
+
+    for new_status in allowed_statuses:
+
+        if is_valid_status_transition(current_status, new_status):
+
+            result.append(new_status)
+
+    return tuple(result)
+
+
+def is_valid_manual_status_transition(current_status, new_status):
+
+    allowed_statuses = get_allowed_manual_statuses(current_status)
+
+    return new_status in allowed_statuses

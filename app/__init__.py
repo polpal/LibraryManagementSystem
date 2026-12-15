@@ -1,6 +1,7 @@
 from flask import Flask, flash
 from config import Config
 from .models import db
+from .utils import database
 from .models import User, Menu, RoleMenu
 from flask_wtf import CSRFProtect
 from app.utils.logger import logger
