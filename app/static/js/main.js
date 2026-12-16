@@ -123,6 +123,15 @@ $(document).ready(function () {
             refreshDashboard();
         });
     }
+
+    // Register Books Socket.IO listener
+    if (typeof socket !== "undefined" && document.getElementById("booksTable")) {
+        socket.on("books_updated", function () {
+            console.log("Books update notification received.");
+
+            refreshBooksTable();
+        });
+    }
 });
 
 // =========================
@@ -199,6 +208,113 @@ async function refreshDashboard() {
         if (dashboardRefreshPending) {
             dashboardRefreshPending = false;
             refreshDashboard();
+        }
+    }
+}
+
+// =========================
+// AJAX Books table refresh
+// =========================
+
+let booksRefreshInProgress = false;
+let booksRefreshPending = false;
+
+async function refreshBooksTable() {
+    const tableElement = document.getElementById("booksTable");
+
+    // Run only on the Books page
+    if (!tableElement) {
+        return;
+    }
+
+    if (!$.fn.dataTable.isDataTable(tableElement)) {
+        return;
+    }
+
+    // Queue another refresh if one is already running
+    if (booksRefreshInProgress) {
+        booksRefreshPending = true;
+        return;
+    }
+
+    const refreshUrl = tableElement.dataset.refreshUrl;
+
+    if (!refreshUrl) {
+        return;
+    }
+
+    booksRefreshInProgress = true;
+    booksRefreshPending = false;
+
+    try {
+        const response = await fetch(refreshUrl, {
+            method: "GET",
+            headers: {
+                Accept: "text/html",
+            },
+            cache: "no-store",
+        });
+
+        if (response.redirected) {
+            window.location.assign(response.url);
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`Books refresh failed: ${response.status}`);
+        }
+
+        const html = await response.text();
+
+        // Parse the returned table rows
+        const temporaryBody = document.createElement("tbody");
+
+        temporaryBody.innerHTML = html;
+
+        const newRows = Array.from(temporaryBody.children);
+
+        const expectedColumns = tableElement.tHead.rows[0].cells.length;
+
+        // Validate rows before replacing existing data
+        if (temporaryBody.textContent.trim() !== "" && newRows.length === 0) {
+            throw new Error("Invalid Books refresh response.");
+        }
+
+        if (newRows.some((row) => row.tagName !== "TR" || row.cells.length !== expectedColumns)) {
+            throw new Error("Invalid Books table structure.");
+        }
+
+        const dataTable = $(tableElement).DataTable();
+
+        // Remember the current page
+        const currentPage = dataTable.page();
+
+        // Replace table data
+        dataTable.clear();
+
+        dataTable.rows.add(newRows);
+
+        // Preserve search, sorting and page length
+        dataTable.draw(false);
+
+        // Restore the page if it still exists
+        const pageInfo = dataTable.page.info();
+
+        const targetPage = Math.min(currentPage, Math.max(0, pageInfo.pages - 1));
+
+        dataTable.page(targetPage).draw("page");
+
+        console.log("Books table refreshed successfully.");
+    } catch (error) {
+        console.error("Unable to refresh Books table:", error);
+    } finally {
+        booksRefreshInProgress = false;
+
+        // Process any pending refresh request
+        if (booksRefreshPending) {
+            booksRefreshPending = false;
+
+            refreshBooksTable();
         }
     }
 }

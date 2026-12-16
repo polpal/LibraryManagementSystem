@@ -1,0 +1,53 @@
+{% set can_manage_books = current_user.role in ["Admin", "Librarian"] %} {% set status_colors = {
+"Available": "success", "Issued": "primary", "Damaged": "warning", "Lost": "danger", "Withdrawn":
+"secondary", "Discarded": "dark" } %} {% for book in books %}
+
+<tr>
+    <td>{{ book.accession_no }}</td>
+
+    <td>{{ book.serial_no }}</td>
+
+    <td>{{ book.book_name }}</td>
+
+    <td>{{ book.author }}</td>
+
+    <td>{{ book.publisher }}</td>
+
+    <td>{{ book.category.name if book.category else "" }}</td>
+
+    <td>
+        <span class="badge text-bg-{{ status_colors.get(book.status, 'secondary') }}">
+            {{ book.status }}
+        </span>
+    </td>
+
+    {% if can_manage_books %}
+
+    <td>
+        <div class="d-flex justify-content-center flex-wrap gap-1">
+            <a
+                href="{{ url_for('book.edit_book', book_id=book.id) }}"
+                class="btn btn-sm btn-primary"
+            >
+                <i class="bi bi-pencil-square"></i>
+                Edit
+            </a>
+
+            {% if get_allowed_manual_statuses(book.status) %}
+
+            <a
+                href="{{ url_for('book.change_status', book_id=book.id) }}"
+                class="btn btn-sm btn-outline-warning"
+            >
+                <i class="bi bi-arrow-repeat"></i>
+                Change Status
+            </a>
+
+            {% endif %}
+        </div>
+    </td>
+
+    {% endif %}
+</tr>
+
+{% endfor %}

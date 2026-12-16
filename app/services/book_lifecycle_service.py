@@ -13,7 +13,10 @@ from app.services.book_status_service import (
 )
 
 from app.utils.logger import logger
-from app.utils.notification_manager import notify_dashboard_update
+from app.utils.notification_manager import (
+    notify_dashboard_update,
+    notify_books_update,
+)
 
 
 def change_book_status(book_id, new_status, reason, changed_by):
@@ -111,5 +114,5 @@ def change_book_status(book_id, new_status, reason, changed_by):
     except Exception:
 
         logger.exception("Dashboard notification failed after book status change.")
-
+    notify_books_update()
     return True, "Book status changed successfully."

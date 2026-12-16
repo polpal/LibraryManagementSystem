@@ -44,3 +44,31 @@ def notify_dashboard_update(
 
     except Exception:
         logger.exception("Failed to send dashboard update notification.")
+
+
+def notify_books_update():
+    """
+    Notify connected users to refresh their Books table.
+    """
+
+    rooms = [
+        "role:Admin",
+        "role:Librarian",
+        "role:Member",
+    ]
+
+    try:
+
+        socketio.emit(
+            "books_updated",
+            to=rooms,
+        )
+
+        logger.info(
+            "Books update notification sent to rooms: %s",
+            rooms,
+        )
+
+    except Exception:
+
+        logger.exception("Failed to send Books update notification.")

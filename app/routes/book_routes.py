@@ -9,6 +9,16 @@ from app.utils.notification_manager import notify_dashboard_update
 from app.services.number_sequence_service import get_next_number
 from sqlalchemy.exc import SQLAlchemyError
 from app.utils.logger import logger
+from app.forms.book_status_form import BookStatusForm
+from app.constants.book_status import BookStatus
+
+from app.services.book_status_service import (
+    get_allowed_manual_statuses,
+)
+
+from app.services.book_lifecycle_service import (
+    change_book_status,
+)
 
 book_bp = Blueprint("book", __name__)
 
@@ -18,9 +28,44 @@ book_bp = Blueprint("book", __name__)
 @role_required("Admin", "Librarian", "Member")
 def books():
 
-    books = Book.query.all()
+    status = request.args.get("status", "").strip()
 
-    return render_template("books.html", books=books)
+    partial = request.args.get("partial") == "1"
+
+    valid_statuses = (
+        BookStatus.AVAILABLE,
+        BookStatus.ISSUED,
+        BookStatus.DAMAGED,
+        BookStatus.LOST,
+        BookStatus.WITHDRAWN,
+        BookStatus.DISCARDED,
+    )
+
+    query = Book.query
+
+    if status:
+
+        if status not in valid_statuses:
+
+            if partial:
+                return "Invalid book status filter.", 400
+
+            flash("Invalid book status filter.", "warning")
+
+            return redirect(url_for("book.books"))
+
+        query = query.filter_by(status=status)
+
+    books = query.all()
+
+    template_name = "books/_book_rows.html" if partial else "books.html"
+
+    return render_template(
+        template_name,
+        books=books,
+        selected_status=status,
+        get_allowed_manual_statuses=get_allowed_manual_statuses,
+    )
 
 
 @book_bp.route("/add-book", methods=["GET", "POST"])
@@ -108,3 +153,56 @@ def edit_book(book_id):
         return redirect(url_for("book.books"))
 
     return render_template("edit_book.html", form=form, book=book)
+
+
+@book_bp.route(
+    "/books/change-status/<int:book_id>",
+    methods=["GET", "POST"],
+)
+@login_required
+@role_required("Admin", "Librarian")
+def change_status(book_id):
+
+    book = db.get_or_404(Book, book_id)
+
+    allowed_statuses = get_allowed_manual_statuses(book.status)
+
+    if not allowed_statuses:
+
+        flash(
+            "Manual status change is not permitted " "for this book.",
+            "warning",
+        )
+
+        return redirect(url_for("book.books"))
+
+    form = BookStatusForm()
+
+    form.new_status.choices = [("", "Select New Status")] + [
+        (status, status) for status in allowed_statuses
+    ]
+
+    if form.validate_on_submit():
+
+        success, message = change_book_status(
+            book_id=book.id,
+            new_status=form.new_status.data,
+            reason=form.reason.data,
+            changed_by=current_user.id,
+        )
+
+        if success:
+
+            flash(message, "success")
+
+        else:
+
+            flash(message, "danger")
+
+        return redirect(url_for("book.books"))
+
+    return render_template(
+        "change_book_status.html",
+        form=form,
+        book=book,
+    )

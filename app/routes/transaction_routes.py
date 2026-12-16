@@ -1,8 +1,9 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from flask_login import login_required
+from flask_login import login_required, current_user
 from datetime import datetime, date, timedelta
 from app.forms import IssueBookForm
 from app.forms.reissue_form import ReissueForm
+from flask import abort
 
 from ..models import Book, Member, Transaction
 from app.services.settings_service import get_int_setting
@@ -18,12 +19,26 @@ transaction_bp = Blueprint("transaction", __name__)
 
 @transaction_bp.route("/issued-books")
 @login_required
-@role_required("Admin", "Librarian")
+@role_required("Admin", "Librarian", "Member")
 def issued_books():
 
-    transactions = Transaction.query.filter_by(return_date=None).all()
+    query = Transaction.query.filter_by(return_date=None)
 
-    return render_template("issued_books.html", transactions=transactions)
+    if current_user.role == "Member":
+
+        member = Member.query.filter_by(user_id=current_user.id).first()
+
+        if not member:
+            abort(403)
+
+        query = query.filter_by(member_id=member.id)
+
+    transactions = query.all()
+
+    return render_template(
+        "issued_books.html",
+        transactions=transactions,
+    )
 
 
 @transaction_bp.route("/transactions")
