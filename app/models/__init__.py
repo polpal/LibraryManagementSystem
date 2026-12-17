@@ -14,3 +14,4 @@ from .system_setting import SystemSetting
 from .user_session import UserSession
 from .number_sequence import NumberSequence
 from .book_status_history import BookStatusHistory
+from .book_discard_request import BookDiscardRequest
