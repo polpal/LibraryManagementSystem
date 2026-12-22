@@ -37,6 +37,11 @@ const tableConfigs = {
         order: [],
         zeroRecords: "No matching report records found.",
     },
+    discardRequestsTable: {
+        order: [[0, "desc"]],
+        emptyTable: "No discard requests available.",
+        zeroRecords: "No matching discard requests found.",
+    },
 
     recentActivityTable: {
         order: [],
@@ -114,6 +119,11 @@ function destroyLibraryTables(container = document) {
 
 $(document).ready(function () {
     initializeLibraryTables();
+
+    // Initialize discard request page
+    if (document.getElementById("discardRequestsTable")) {
+        initializeDiscardRequests();
+    }
 
     // Register dashboard Socket.IO listener
     if (typeof socket !== "undefined" && document.getElementById("dashboard-statistics")) {
@@ -317,4 +327,254 @@ async function refreshBooksTable() {
             refreshBooksTable();
         }
     }
+}
+
+// =========================
+// Initialize Discard Requests
+// =========================
+
+function initializeDiscardRequests() {
+    const tableElement = document.getElementById("discardRequestsTable");
+
+    if (!tableElement) {
+        return;
+    }
+
+    initializeDiscardStatusFilter();
+    initializeViewDiscardModal();
+    initializeApproveDiscardModal();
+    initializeRejectDiscardModal();
+
+    console.log("Discard requests page initialized successfully.");
+}
+
+// =========================
+// Discard Request Status Filter
+// =========================
+
+function initializeDiscardStatusFilter() {
+    const tableElement = document.getElementById("discardRequestsTable");
+
+    const statusFilter = document.getElementById("discardStatusFilter");
+
+    if (!tableElement || !statusFilter) {
+        return;
+    }
+
+    if (!$.fn.dataTable.isDataTable(tableElement)) {
+        return;
+    }
+
+    const dataTable = $(tableElement).DataTable();
+
+    // Request Status column index
+    const statusColumnIndex = 6;
+
+    statusFilter.addEventListener("change", function () {
+        const selectedStatus = this.value;
+
+        const escapedStatus = $.fn.dataTable.util.escapeRegex(selectedStatus);
+
+        const searchValue = selectedStatus ? "^\\s*" + escapedStatus + "\\s*$" : "";
+
+        dataTable.column(statusColumnIndex).search(searchValue, true, false).draw();
+    });
+}
+
+// =========================
+// Reusable Text Content Setter
+// =========================
+
+function setDiscardText(elementId, value) {
+    const element = document.getElementById(elementId);
+
+    if (element) {
+        element.textContent = value || "-";
+    }
+}
+
+// =========================
+// View Discard Request Modal
+// =========================
+
+function initializeViewDiscardModal() {
+    const modal = document.getElementById("viewDiscardModal");
+
+    if (!modal) {
+        return;
+    }
+
+    modal.addEventListener("show.bs.modal", function (event) {
+        const button = event.relatedTarget;
+
+        if (!button) {
+            event.preventDefault();
+            return;
+        }
+
+        const data = button.dataset;
+
+        // Book Information
+        setDiscardText("viewRequestId", data.requestId);
+        setDiscardText("viewAccession", data.accession);
+        setDiscardText("viewBookName", data.bookName);
+        setDiscardText("viewPreviousStatus", data.previousStatus);
+        setDiscardText("viewCurrentStatus", data.currentStatus);
+
+        // Request Information
+        setDiscardText("viewRequestedBy", data.requestedBy);
+        setDiscardText("viewRequestedAt", data.requestedAt);
+        setDiscardText("viewReason", data.reason);
+
+        // Review Information
+        setDiscardText("viewReviewedBy", data.reviewedBy);
+        setDiscardText("viewReviewedAt", data.reviewedAt);
+        setDiscardText("viewAuthorityReference", data.authorityReference);
+        setDiscardText("viewReviewRemarks", data.reviewRemarks);
+
+        // Request Status Badge
+        const statusBadge = document.getElementById("viewRequestStatus");
+
+        const statusColors = {
+            Pending: "warning",
+            Approved: "success",
+            Rejected: "danger",
+        };
+
+        if (statusBadge) {
+            const color = statusColors[data.requestStatus] || "secondary";
+
+            statusBadge.className = `badge text-bg-${color}`;
+
+            statusBadge.textContent = data.requestStatus || "-";
+        }
+    });
+}
+
+// =========================
+// Approve Discard Request Modal
+// =========================
+
+function initializeApproveDiscardModal() {
+    const modal = document.getElementById("approveDiscardModal");
+
+    const form = document.getElementById("approveDiscardForm");
+
+    // Approval modal is available only to Admin
+    if (!modal || !form) {
+        return;
+    }
+
+    modal.addEventListener("show.bs.modal", function (event) {
+        const button = event.relatedTarget;
+
+        // Clear previous form data
+        form.reset();
+        form.removeAttribute("action");
+
+        if (!button || !button.dataset.actionUrl) {
+            event.preventDefault();
+            return;
+        }
+
+        const data = button.dataset;
+
+        // Set approval URL dynamically
+        form.action = data.actionUrl;
+
+        // Populate request information
+        setDiscardText("approveRequestId", data.requestId);
+        setDiscardText("approveAccession", data.accession);
+        setDiscardText("approveBookName", data.bookName);
+        setDiscardText("approveRequestedBy", data.requestedBy);
+        setDiscardText("approveReason", data.reason);
+    });
+
+    // Focus on authority reference after modal opens
+    modal.addEventListener("shown.bs.modal", function () {
+        const authorityField = form.querySelector('[name="authority_reference"]');
+
+        if (authorityField) {
+            authorityField.focus();
+        }
+    });
+
+    // Clear form when modal closes
+    modal.addEventListener("hidden.bs.modal", function () {
+        form.reset();
+        form.removeAttribute("action");
+    });
+
+    // Prevent submission without a valid action
+    form.addEventListener("submit", function (event) {
+        if (!form.getAttribute("action")) {
+            event.preventDefault();
+
+            console.error("Approval URL is missing.");
+        }
+    });
+}
+
+// =========================
+// Reject Discard Request Modal
+// =========================
+
+function initializeRejectDiscardModal() {
+    const modal = document.getElementById("rejectDiscardModal");
+
+    const form = document.getElementById("rejectDiscardForm");
+
+    // Rejection modal is available only to Admin
+    if (!modal || !form) {
+        return;
+    }
+
+    modal.addEventListener("show.bs.modal", function (event) {
+        const button = event.relatedTarget;
+
+        // Clear previous form data
+        form.reset();
+        form.removeAttribute("action");
+
+        if (!button || !button.dataset.actionUrl) {
+            event.preventDefault();
+            return;
+        }
+
+        const data = button.dataset;
+
+        // Set rejection URL dynamically
+        form.action = data.actionUrl;
+
+        // Populate request information
+        setDiscardText("rejectRequestId", data.requestId);
+        setDiscardText("rejectAccession", data.accession);
+        setDiscardText("rejectBookName", data.bookName);
+        setDiscardText("rejectRequestedBy", data.requestedBy);
+        setDiscardText("rejectReason", data.reason);
+    });
+
+    // Focus on remarks after modal opens
+    modal.addEventListener("shown.bs.modal", function () {
+        const remarksField = form.querySelector('[name="remarks"]');
+
+        if (remarksField) {
+            remarksField.focus();
+        }
+    });
+
+    // Clear form when modal closes
+    modal.addEventListener("hidden.bs.modal", function () {
+        form.reset();
+        form.removeAttribute("action");
+    });
+
+    // Prevent submission without a valid action
+    form.addEventListener("submit", function (event) {
+        if (!form.getAttribute("action")) {
+            event.preventDefault();
+
+            console.error("Rejection URL is missing.");
+        }
+    });
 }

@@ -1,0 +1,401 @@
+<!-- ===================================================== -->
+<!-- VIEW DISCARD REQUEST MODAL                             -->
+<!-- ===================================================== -->
+
+<div
+    class="modal fade"
+    id="viewDiscardModal"
+    tabindex="-1"
+    aria-labelledby="viewDiscardModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <!-- Modal Header -->
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="viewDiscardModalLabel">
+                    <i class="bi bi-clipboard-data me-2"></i>
+                    Discard Request Details
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+
+            <!-- Modal Body -->
+
+            <div class="modal-body">
+                <!-- Book Information -->
+
+                <h6 class="text-primary fw-bold mb-3">
+                    <i class="bi bi-book me-1"></i>
+                    Book Information
+                </h6>
+
+                <div class="bg-light border rounded p-3 mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <small class="text-muted"> Request ID </small>
+
+                            <div class="fw-semibold" id="viewRequestId"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted"> Accession No. </small>
+
+                            <div class="fw-semibold" id="viewAccession"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted"> Book Name </small>
+
+                            <div class="fw-semibold text-break" id="viewBookName"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted"> Previous Status </small>
+
+                            <div class="fw-semibold" id="viewPreviousStatus"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted"> Current Status </small>
+
+                            <div class="fw-semibold" id="viewCurrentStatus"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Information -->
+
+                <h6 class="text-primary fw-bold mb-3">
+                    <i class="bi bi-file-earmark-text me-1"></i>
+                    Request Information
+                </h6>
+
+                <div class="border rounded p-3 mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <small class="text-muted"> Requested By </small>
+
+                            <div class="fw-semibold" id="viewRequestedBy"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted"> Request Date </small>
+
+                            <div class="fw-semibold" id="viewRequestedAt"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted"> Reason for Discard </small>
+
+                            <div
+                                class="fw-semibold text-break"
+                                id="viewReason"
+                                style="white-space: pre-wrap"
+                            ></div>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted"> Request Status </small>
+
+                            <div class="mt-1">
+                                <span class="badge" id="viewRequestStatus"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Information -->
+
+                <h6 class="text-primary fw-bold mb-3">
+                    <i class="bi bi-person-check me-1"></i>
+                    Review Information
+                </h6>
+
+                <div class="border rounded p-3">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <small class="text-muted"> Reviewed By </small>
+
+                            <div class="fw-semibold" id="viewReviewedBy"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted"> Review Date </small>
+
+                            <div class="fw-semibold" id="viewReviewedAt"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted"> Authority Reference </small>
+
+                            <div class="fw-semibold text-break" id="viewAuthorityReference"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted"> Review Remarks </small>
+
+                            <div
+                                class="fw-semibold text-break"
+                                id="viewReviewRemarks"
+                                style="white-space: pre-wrap"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if current_user.role == "Admin" %}
+
+<!-- ===================================================== -->
+<!-- APPROVE DISCARD REQUEST MODAL                          -->
+<!-- ===================================================== -->
+
+<div
+    class="modal fade"
+    id="approveDiscardModal"
+    tabindex="-1"
+    aria-labelledby="approveDiscardModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form method="POST" id="approveDiscardForm">
+                {{ approval_form.csrf_token(id="approve_csrf_token") }}
+
+                <!-- Modal Header -->
+
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="approveDiscardModalLabel">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Approve Discard Request
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+                <!-- Modal Body -->
+
+                <div class="modal-body">
+                    <div class="bg-light border rounded p-3 mb-3">
+                        <div class="mb-2">
+                            <small class="text-muted"> Request ID </small>
+
+                            <div class="fw-semibold" id="approveRequestId"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted"> Accession No. </small>
+
+                            <div class="fw-semibold" id="approveAccession"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted"> Book Name </small>
+
+                            <div class="fw-semibold text-break" id="approveBookName"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted"> Requested By </small>
+
+                            <div class="fw-semibold" id="approveRequestedBy"></div>
+                        </div>
+
+                        <div>
+                            <small class="text-muted"> Reason for Discard </small>
+
+                            <div
+                                class="fw-semibold text-break"
+                                id="approveReason"
+                                style="white-space: pre-wrap"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <!-- Authority Reference -->
+
+                    <div class="mb-3">
+                        {{ approval_form.authority_reference.label( class="form-label fw-semibold" )
+                        }}
+
+                        <span class="text-danger">*</span>
+
+                        {{ approval_form.authority_reference( class="form-control", maxlength=255,
+                        required=True, placeholder="Enter authority reference number" ) }}
+
+                        <div class="form-text">Maximum 255 characters.</div>
+                    </div>
+
+                    <!-- Approval Warning -->
+
+                    <div class="alert alert-warning small mb-0">
+                        <div class="fw-semibold mb-2">
+                            <i class="bi bi-exclamation-triangle me-1"></i>
+                            Important
+                        </div>
+
+                        <ul class="mb-0 ps-3">
+                            <li>The book status will be changed to Discarded.</li>
+
+                            <li>The book will no longer be available for circulation.</li>
+
+                            <li>Existing book and borrowing history will be preserved.</li>
+
+                            <li>
+                                This action cannot be reversed through the normal status change
+                                workflow.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancel
+                    </button>
+
+                    {{ approval_form.submit( id="approveDiscardSubmit", class="btn btn-success" ) }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- REJECT DISCARD REQUEST MODAL                           -->
+<!-- ===================================================== -->
+
+<div
+    class="modal fade"
+    id="rejectDiscardModal"
+    tabindex="-1"
+    aria-labelledby="rejectDiscardModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form method="POST" id="rejectDiscardForm">
+                {{ rejection_form.csrf_token(id="reject_csrf_token") }}
+
+                <!-- Modal Header -->
+
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="rejectDiscardModalLabel">
+                        <i class="bi bi-x-circle me-2"></i>
+                        Reject Discard Request
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+                <!-- Modal Body -->
+
+                <div class="modal-body">
+                    <div class="bg-light border rounded p-3 mb-3">
+                        <div class="mb-2">
+                            <small class="text-muted"> Request ID </small>
+
+                            <div class="fw-semibold" id="rejectRequestId"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted"> Accession No. </small>
+
+                            <div class="fw-semibold" id="rejectAccession"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted"> Book Name </small>
+
+                            <div class="fw-semibold text-break" id="rejectBookName"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted"> Requested By </small>
+
+                            <div class="fw-semibold" id="rejectRequestedBy"></div>
+                        </div>
+
+                        <div>
+                            <small class="text-muted"> Reason for Discard </small>
+
+                            <div
+                                class="fw-semibold text-break"
+                                id="rejectReason"
+                                style="white-space: pre-wrap"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <!-- Rejection Remarks -->
+
+                    <div class="mb-3">
+                        {{ rejection_form.remarks.label( class="form-label fw-semibold" ) }}
+
+                        <span class="text-danger">*</span>
+
+                        {{ rejection_form.remarks( class="form-control", rows=4, maxlength=500,
+                        required=True, placeholder="Enter the reason for rejection..." ) }}
+
+                        <div class="form-text">Maximum 500 characters.</div>
+                    </div>
+
+                    <!-- Rejection Information -->
+
+                    <div class="alert alert-info small mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+
+                        Rejecting this request will not change the current book status. A new
+                        discard request may be submitted later if eligible.
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancel
+                    </button>
+
+                    {{ rejection_form.submit( id="rejectDiscardSubmit", class="btn btn-danger" ) }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endif %}

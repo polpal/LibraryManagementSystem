@@ -1,0 +1,134 @@
+{% extends "base.html" %} {% block title %}Request Book Discard{% endblock %} {% block content %}
+
+<div class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            <div class="card shadow-sm">
+                <!-- Card Header -->
+
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-file-earmark-x me-2"></i>
+                        Request Book Discard
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <!-- Book Information -->
+
+                    <div class="bg-light border rounded p-3 mb-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <small class="text-muted"> Accession No. </small>
+
+                                <div class="fw-semibold">{{ book.accession_no }}</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted"> Serial No. </small>
+
+                                <div class="fw-semibold">{{ book.serial_no }}</div>
+                            </div>
+
+                            <div class="col-12">
+                                <small class="text-muted"> Book Name </small>
+
+                                <div class="fw-semibold">{{ book.book_name }}</div>
+                            </div>
+
+                            <div class="col-12">
+                                <small class="text-muted"> Author </small>
+
+                                <div class="fw-semibold">{{ book.author or '-' }}</div>
+                            </div>
+
+                            <div class="col-12">
+                                <small class="text-muted"> Current Status </small>
+
+                                <div class="mt-1">
+                                    {% set status_colors = { "Available": "success", "Issued":
+                                    "primary", "Damaged": "warning", "Lost": "danger", "Withdrawn":
+                                    "secondary", "Discarded": "dark" } %}
+
+                                    <span
+                                        class="badge text-bg-{{ status_colors.get(book.status, 'secondary') }}"
+                                    >
+                                        {{ book.status }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discard Request Form -->
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+
+                        <!-- Discard Reason -->
+
+                        <div class="mb-3">
+                            {{ form.reason.label( class="form-label fw-semibold" ) }}
+
+                            <span class="text-danger">*</span>
+
+                            {{ form.reason( class="form-control" ~ (" is-invalid" if
+                            form.reason.errors else ""), rows=4, maxlength=500, placeholder="Enter
+                            the reason for requesting book discard..." ) }} {% for error in
+                            form.reason.errors %}
+
+                            <div class="invalid-feedback">{{ error }}</div>
+
+                            {% endfor %}
+
+                            <div class="form-text">Maximum 500 characters.</div>
+                        </div>
+
+                        <!-- Important Information -->
+
+                        <div class="alert alert-warning small">
+                            <div class="fw-semibold mb-2">
+                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                Important Information
+                            </div>
+
+                            <ul class="mb-0 ps-3">
+                                <li>
+                                    Submitting this request will not immediately discard the book.
+                                </li>
+
+                                <li>
+                                    The current book status will remain unchanged until approval.
+                                </li>
+
+                                <li>Discard requests require Admin approval.</li>
+
+                                <li>You cannot approve your own discard request.</li>
+
+                                <li>
+                                    The request and its reason will be recorded for future
+                                    reference.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <hr />
+
+                        <!-- Action Buttons -->
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('book.books') }}" class="btn btn-secondary">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Cancel
+                            </a>
+
+                            {{ form.submit(class="btn btn-danger") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

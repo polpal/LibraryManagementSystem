@@ -3,17 +3,31 @@
 "secondary", "Discarded": "dark" } %} {% for book in books %}
 
 <tr>
+    <!-- Accession Number -->
+
     <td>{{ book.accession_no }}</td>
+
+    <!-- Serial Number -->
 
     <td>{{ book.serial_no }}</td>
 
+    <!-- Book Name -->
+
     <td>{{ book.book_name }}</td>
+
+    <!-- Author -->
 
     <td>{{ book.author }}</td>
 
+    <!-- Publisher -->
+
     <td>{{ book.publisher }}</td>
 
+    <!-- Category -->
+
     <td>{{ book.category.name if book.category else "" }}</td>
+
+    <!-- Book Status -->
 
     <td>
         <span class="badge text-bg-{{ status_colors.get(book.status, 'secondary') }}">
@@ -21,10 +35,14 @@
         </span>
     </td>
 
+    <!-- Staff Actions -->
+
     {% if can_manage_books %}
 
     <td>
-        <div class="d-flex justify-content-center flex-wrap gap-1">
+        <div class="d-flex justify-content-center align-items-center flex-wrap gap-1">
+            <!-- Edit Book -->
+
             <a
                 href="{{ url_for('book.edit_book', book_id=book.id) }}"
                 class="btn btn-sm btn-primary"
@@ -32,6 +50,8 @@
                 <i class="bi bi-pencil-square"></i>
                 Edit
             </a>
+
+            <!-- Change Book Status -->
 
             {% if get_allowed_manual_statuses(book.status) %}
 
@@ -41,6 +61,32 @@
             >
                 <i class="bi bi-arrow-repeat"></i>
                 Change Status
+            </a>
+
+            {% endif %}
+
+            <!-- Pending Discard Request -->
+
+            {% if book.id in pending_discard_book_ids %}
+
+            <span class="badge text-bg-warning" title="A discard request is awaiting review.">
+                <i class="bi bi-hourglass-split me-1"></i>
+                Discard Pending
+            </span>
+
+            <!-- Request Book Discard -->
+
+            {% elif book.status in discard_eligible_statuses %}
+
+            <a
+                href="{{ url_for(
+                    'book_discard.request_discard',
+                    book_id=book.id
+                ) }}"
+                class="btn btn-sm btn-outline-danger"
+            >
+                <i class="bi bi-file-earmark-x"></i>
+                Request Discard
             </a>
 
             {% endif %}

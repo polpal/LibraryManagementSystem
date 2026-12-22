@@ -48,6 +48,7 @@ def create_app(test_config=None):
     from .routes.main_routes import main_bp
     from .routes.member_routes import member_bp
     from .routes.book_routes import book_bp
+    from .routes.book_discard_routes import book_discard_bp
     from .routes.transaction_routes import transaction_bp
     from .routes.admin import admin_bp
     from .routes.dashboard_routes import dashboard_bp
@@ -61,6 +62,7 @@ def create_app(test_config=None):
     app.register_blueprint(main_bp)
     app.register_blueprint(member_bp)
     app.register_blueprint(book_bp)
+    app.register_blueprint(book_discard_bp)
     app.register_blueprint(transaction_bp)
     app.register_blueprint(book_category_bp)
     app.register_blueprint(auth_bp)

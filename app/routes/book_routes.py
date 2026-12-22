@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 
 from ..models import Book, BookCategory
+from app.models.book_discard_request import BookDiscardRequest
 from .. import db
 from ..forms.book_form import BookForm
 from flask_login import login_required, current_user
@@ -14,6 +15,7 @@ from app.constants.book_status import BookStatus
 
 from app.services.book_status_service import (
     get_allowed_manual_statuses,
+    is_valid_status_transition,
 )
 
 from app.services.book_lifecycle_service import (
@@ -58,6 +60,31 @@ def books():
 
     books = query.all()
 
+    # Discard request information
+    pending_discard_book_ids = set()
+
+    discard_eligible_statuses = set()
+
+    # Only staff members require discard information
+    if current_user.role in ("Admin", "Librarian"):
+
+        # Retrieve all books having pending discard requests
+        statement = db.select(BookDiscardRequest.book_id).where(
+            BookDiscardRequest.status == "Pending"
+        )
+
+        pending_discard_book_ids = set(db.session.execute(statement).scalars().all())
+
+        # Determine eligible statuses using existing business rules
+        discard_eligible_statuses = {
+            book_status
+            for book_status in valid_statuses
+            if is_valid_status_transition(
+                book_status,
+                BookStatus.DISCARDED,
+            )
+        }
+
     template_name = "books/_book_rows.html" if partial else "books.html"
 
     return render_template(
@@ -65,6 +92,8 @@ def books():
         books=books,
         selected_status=status,
         get_allowed_manual_statuses=get_allowed_manual_statuses,
+        pending_discard_book_ids=pending_discard_book_ids,
+        discard_eligible_statuses=discard_eligible_statuses,
     )
 
 

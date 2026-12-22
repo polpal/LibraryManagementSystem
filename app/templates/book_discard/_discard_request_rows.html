@@ -1,0 +1,139 @@
+{% set is_admin = current_user.role == "Admin" %} {% set book_status_colors = { "Available":
+"success", "Issued": "primary", "Damaged": "warning", "Lost": "danger", "Withdrawn": "secondary",
+"Discarded": "dark" } %} {% set request_status_colors = { "Pending": "warning", "Approved":
+"success", "Rejected": "danger" } %} {% for item in discard_requests %}
+
+<tr>
+    <!-- Request ID -->
+
+    <td>{{ item.id }}</td>
+
+    <!-- Accession Number -->
+
+    <td>{{ item.book.accession_no }}</td>
+
+    <!-- Book Name -->
+
+    <td>{{ item.book.book_name }}</td>
+
+    <!-- Previous Book Status -->
+
+    <td>
+        <span class="badge text-bg-{{ book_status_colors.get(item.previous_status, 'secondary') }}">
+            {{ item.previous_status }}
+        </span>
+    </td>
+
+    <!-- Requested By -->
+
+    <td>{{ item.requester.username }}</td>
+
+    <!-- Request Date -->
+
+    <td data-order="{{ item.requested_at.isoformat() }}">
+        {{ item.requested_at.strftime("%d-%m-%Y %H:%M") }}
+    </td>
+
+    <!-- Request Status -->
+
+    <td>
+        <span class="badge text-bg-{{ request_status_colors.get(item.status, 'secondary') }}">
+            {{ item.status }}
+        </span>
+    </td>
+
+    <!-- Reviewed By -->
+
+    <td>{{ item.reviewer.username if item.reviewer else "-" }}</td>
+
+    <!-- Review Date -->
+
+    <td data-order="{{ item.reviewed_at.isoformat() if item.reviewed_at else '' }}">
+        {{ item.reviewed_at.strftime("%d-%m-%Y %H:%M") if item.reviewed_at else "-" }}
+    </td>
+
+    <!-- Action Buttons -->
+
+    <td>
+        <div class="d-flex justify-content-center flex-wrap gap-1">
+            <!-- View Request Details -->
+
+            <button
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#viewDiscardModal"
+                data-request-id="{{ item.id }}"
+                data-accession="{{ item.book.accession_no }}"
+                data-book-name="{{ item.book.book_name }}"
+                data-previous-status="{{ item.previous_status }}"
+                data-current-status="{{ item.book.status }}"
+                data-reason="{{ item.reason }}"
+                data-request-status="{{ item.status }}"
+                data-requested-by="{{ item.requester.username }}"
+                data-requested-at="{{ item.requested_at.strftime('%d-%m-%Y %H:%M') }}"
+                data-reviewed-by="{{ item.reviewer.username if item.reviewer else '-' }}"
+                data-reviewed-at="{{ item.reviewed_at.strftime('%d-%m-%Y %H:%M') if item.reviewed_at else '-' }}"
+                data-authority-reference="{{ item.authority_reference or '-' }}"
+                data-review-remarks="{{ item.review_remarks or '-' }}"
+            >
+                <i class="bi bi-eye"></i>
+                View
+            </button>
+
+            <!-- Admin Actions -->
+
+            {% if is_admin and item.status == "Pending" %}
+
+            <!-- Prevent Self Approval -->
+
+            {% if item.requested_by != current_user.id %}
+
+            <button
+                type="button"
+                class="btn btn-sm btn-success"
+                data-bs-toggle="modal"
+                data-bs-target="#approveDiscardModal"
+                data-request-id="{{ item.id }}"
+                data-accession="{{ item.book.accession_no }}"
+                data-book-name="{{ item.book.book_name }}"
+                data-reason="{{ item.reason }}"
+                data-requested-by="{{ item.requester.username }}"
+                data-action-url="{{ url_for(
+                        'book_discard.approve_discard',
+                        request_id=item.id
+                    ) }}"
+            >
+                <i class="bi bi-check-circle"></i>
+                Approve
+            </button>
+
+            {% endif %}
+
+            <!-- Reject Request -->
+
+            <button
+                type="button"
+                class="btn btn-sm btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#rejectDiscardModal"
+                data-request-id="{{ item.id }}"
+                data-accession="{{ item.book.accession_no }}"
+                data-book-name="{{ item.book.book_name }}"
+                data-reason="{{ item.reason }}"
+                data-requested-by="{{ item.requester.username }}"
+                data-action-url="{{ url_for(
+                        'book_discard.reject_discard',
+                        request_id=item.id
+                    ) }}"
+            >
+                <i class="bi bi-x-circle"></i>
+                Reject
+            </button>
+
+            {% endif %}
+        </div>
+    </td>
+</tr>
+
+{% endfor %}

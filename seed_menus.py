@@ -48,11 +48,19 @@ with app.app_context():
             "roles": ["Admin", "Librarian"],
         },
         {
+            "name": "Discard Requests",
+            "endpoint": "book_discard.discard_requests",
+            "active_prefix": "book_discard",
+            "icon": "bi-file-earmark-x",
+            "order": 6,
+            "roles": ["Admin", "Librarian"],
+        },
+        {
             "name": "Users",
             "endpoint": "user.users",
             "active_prefix": "user",
             "icon": "bi-person-gear",
-            "order": 6,
+            "order": 7,
             "roles": ["Admin"],
         },
         {
@@ -60,7 +68,7 @@ with app.app_context():
             "endpoint": "book_category.list_categories",
             "active_prefix": "book_category",
             "icon": "bi-tags",
-            "order": 7,
+            "order": 8,
             "roles": ["Admin", "Librarian"],
         },
         {
@@ -68,7 +76,7 @@ with app.app_context():
             "endpoint": "settings.settings_page",
             "active_prefix": "settings",
             "icon": "bi-gear",
-            "order": 8,
+            "order": 9,
             "roles": ["Admin", "Librarian"],
         },
         {
@@ -76,7 +84,7 @@ with app.app_context():
             "endpoint": "report.reports",
             "active_prefix": "report",
             "icon": "bi-file-earmark-bar-graph",
-            "order": 9,
+            "order": 10,
             "roles": ["Admin", "Librarian", "Member"],
         },
         {
@@ -89,42 +97,116 @@ with app.app_context():
         },
     ]
 
-    for menu_data in menus:
+    # Synchronization counters
+    menus_created = 0
+    menus_updated = 0
+    assignments_created = 0
+    assignments_removed = 0
 
-        menu = Menu.query.filter_by(menu_name=menu_data["name"]).first()
+    try:
 
-        if not menu:
+        for menu_data in menus:
 
-            menu = Menu(
-                menu_name=menu_data["name"],
-                endpoint=menu_data["endpoint"],
-                active_prefix=menu_data["active_prefix"],
-                icon=menu_data["icon"],
-                display_order=menu_data["order"],
-                is_active=True,
-            )
+            # Find existing menu
+            menu = Menu.query.filter_by(menu_name=menu_data["name"]).first()
 
-            db.session.add(menu)
-            db.session.flush()
+            if not menu:
 
-        else:
+                # Create new menu
+                menu = Menu(
+                    menu_name=menu_data["name"],
+                    endpoint=menu_data["endpoint"],
+                    active_prefix=menu_data["active_prefix"],
+                    icon=menu_data["icon"],
+                    display_order=menu_data["order"],
+                    is_active=True,
+                )
 
-            menu.endpoint = menu_data["endpoint"]
-            menu.icon = menu_data["icon"]
-            menu.display_order = menu_data["order"]
-            menu.is_active = True
-            menu.active_prefix = menu_data["active_prefix"]
+                db.session.add(menu)
+                db.session.flush()
 
-        for role in menu_data["roles"]:
+                menus_created += 1
 
-            role_menu = RoleMenu.query.filter_by(
-                role_name=role, menu_id=menu.id
-            ).first()
+                print(f"Created menu: {menu.menu_name}")
 
-            if not role_menu:
+            else:
 
-                db.session.add(RoleMenu(role_name=role, menu_id=menu.id))
+                # Update existing menu configuration
+                menu.endpoint = menu_data["endpoint"]
+                menu.icon = menu_data["icon"]
+                menu.display_order = menu_data["order"]
+                menu.active_prefix = menu_data["active_prefix"]
 
-    db.session.commit()
+                # Preserve existing active/inactive status
 
-    print("Menus seeded successfully.")
+                if db.session.is_modified(menu):
+
+                    menus_updated += 1
+
+                    print(f"Updated menu: {menu.menu_name}")
+
+            # Roles defined in seed configuration
+            desired_roles = set(menu_data["roles"])
+
+            # Retrieve existing role assignments
+            existing_assignments = RoleMenu.query.filter_by(menu_id=menu.id).all()
+
+            existing_roles = {
+                assignment.role_name for assignment in existing_assignments
+            }
+
+            # Identify missing and obsolete roles
+            roles_to_add = desired_roles - existing_roles
+
+            roles_to_remove = existing_roles - desired_roles
+
+            # Add missing role assignments
+            for role in sorted(roles_to_add):
+
+                db.session.add(
+                    RoleMenu(
+                        role_name=role,
+                        menu_id=menu.id,
+                    )
+                )
+
+                assignments_created += 1
+
+                print(f"Added role: {role} -> {menu.menu_name}")
+
+            # Remove obsolete role assignments
+            for assignment in existing_assignments:
+
+                if assignment.role_name in roles_to_remove:
+
+                    print(
+                        f"Removed role: {assignment.role_name} " f"-> {menu.menu_name}"
+                    )
+
+                    db.session.delete(assignment)
+
+                    assignments_removed += 1
+
+        # Commit all changes together
+        db.session.commit()
+
+        print("\n" + "=" * 50)
+        print("MENU SYNCHRONIZATION SUMMARY")
+        print("=" * 50)
+
+        print(f"Menus created            : {menus_created}")
+        print(f"Menus updated            : {menus_updated}")
+        print(f"Role assignments created : {assignments_created}")
+        print(f"Role assignments removed : {assignments_removed}")
+
+        print("=" * 50)
+        print("Menus synchronized successfully.")
+
+    except Exception as error:
+
+        db.session.rollback()
+
+        print("\nMenu synchronization failed.")
+        print(f"Error: {error}")
+
+        raise
