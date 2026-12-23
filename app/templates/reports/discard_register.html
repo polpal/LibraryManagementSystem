@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+
+{% block title %}Discard Register{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+    <h2 class="mb-0">
+        <i class="bi bi-journal-text"></i>
+        Discard Register
+    </h2>
+
+    <a
+        href="{{ url_for('report.reports') }}"
+        class="btn btn-outline-secondary"
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back to Reports
+    </a>
+
+</div>
+
+<!-- Summary Cards -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-primary shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Discarded</h6>
+
+                <h2 class="text-primary mb-0">
+                    {{ summary.total_discarded }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-warning shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Previously Damaged</h6>
+
+                <h2 class="text-warning mb-0">
+                    {{ summary.previously_damaged }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-danger shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Previously Lost</h6>
+
+                <h2 class="text-danger mb-0">
+                    {{ summary.previously_lost }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-secondary shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Previously Withdrawn</h6>
+
+                <h2 class="text-secondary mb-0">
+                    {{ summary.previously_withdrawn }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Report Filters -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+    <h5 class="mb-0">
+        <i class="bi bi-funnel"></i>
+        Report Filters
+    </h5>
+
+    <div class="btn-group" role="group">
+
+        <a
+            href="{{ url_for(
+                'report.export_discard_report_csv',
+                start_date=filters.start_date.isoformat() if filters.start_date else '',
+                end_date=filters.end_date.isoformat() if filters.end_date else '',
+                accession_no=filters.accession_no,
+                previous_status=filters.previous_status
+            ) }}"
+            class="btn btn-success btn-sm"
+        >
+            <i class="bi bi-filetype-csv"></i>
+            CSV
+        </a>
+
+        <a
+    href="{{ url_for(
+        'report.export_discard_report_excel',
+        start_date=filters.start_date.isoformat() if filters.start_date else '',
+        end_date=filters.end_date.isoformat() if filters.end_date else '',
+        accession_no=filters.accession_no,
+        previous_status=filters.previous_status
+    ) }}"
+    class="btn btn-primary btn-sm"
+>
+    <i class="bi bi-file-earmark-excel"></i>
+    Excel
+</a>
+<a
+    href="{{ url_for(
+        'report.export_discard_report_pdf',
+        start_date=filters.start_date.isoformat() if filters.start_date else '',
+        end_date=filters.end_date.isoformat() if filters.end_date else '',
+        accession_no=filters.accession_no,
+        previous_status=filters.previous_status
+    ) }}"
+    class="btn btn-danger btn-sm"
+>
+    <i class="bi bi-file-earmark-pdf"></i>
+    PDF
+</a>
+
+    </div>
+
+</div>
+
+    <div class="card-body">
+
+        <form
+            method="GET"
+            action="{{ url_for('report.discard_register') }}"
+        >
+
+            <div class="row g-3 align-items-end">
+
+                <!-- Start Date -->
+
+                <div class="col-md-3">
+
+                    <label for="start_date" class="form-label">
+                        Approval From Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="start_date"
+                        name="start_date"
+                        class="form-control"
+                        value="{{ filters.start_date.isoformat() if filters.start_date else '' }}"
+                    />
+
+                </div>
+
+                <!-- End Date -->
+
+                <div class="col-md-3">
+
+                    <label for="end_date" class="form-label">
+                        Approval To Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="end_date"
+                        name="end_date"
+                        class="form-control"
+                        value="{{ filters.end_date.isoformat() if filters.end_date else '' }}"
+                    />
+
+                </div>
+
+                <!-- Accession Number -->
+
+                <div class="col-md-3">
+
+                    <label for="accession_no" class="form-label">
+                        Accession No.
+                    </label>
+
+                    <input
+                        type="text"
+                        id="accession_no"
+                        name="accession_no"
+                        class="form-control"
+                        placeholder="Enter accession number"
+                        value="{{ filters.accession_no }}"
+                    />
+
+                </div>
+
+                <!-- Previous Status -->
+
+                <div class="col-md-3">
+
+                    <label for="previous_status" class="form-label">
+                        Previous Status
+                    </label>
+
+                    <select
+                        id="previous_status"
+                        name="previous_status"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            All Statuses
+                        </option>
+
+                        {% for status in ("Damaged", "Lost", "Withdrawn") %}
+
+                        <option
+                            value="{{ status }}"
+                            {{ "selected" if filters.previous_status == status else "" }}
+                        >
+                            {{ status }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Filter Buttons -->
+
+                <div class="col-12">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        <i class="bi bi-search"></i>
+                        Apply Filters
+                    </button>
+
+                    <a
+                        href="{{ url_for('report.discard_register') }}"
+                        class="btn btn-outline-secondary"
+                    >
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Reset
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <div class="form-text mt-3">
+            Date filters are based on the approval date in Indian
+            Standard Time (IST). Leave dates blank to view all records.
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Discard Register Table -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+
+        <h5 class="mb-0">
+            Approved Discard Records
+        </h5>
+
+        <span class="badge bg-light text-dark">
+            {{ summary.total_discarded }} Records
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table
+                id="discardRegisterTable"
+                class="library-table table table-bordered table-striped table-hover align-middle"
+                data-empty-message="No approved discard records found."
+            >
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Accession No.</th>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Previous Status</th>
+                        <th>Reason for Discard</th>
+                        <th>Requested By</th>
+                        <th>Request Date (IST)</th>
+                        <th>Approved By</th>
+                        <th>Approval Date (IST)</th>
+                        <th>Authority Reference</th>
+                        <th>Review Remarks</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in report_data %}
+
+                    <tr>
+
+                        <td>
+                            {{ record.book.serial_no }}
+                        </td>
+
+                        <td class="text-nowrap">
+                            {{ record.book.accession_no }}
+                        </td>
+
+                        <td>
+                            {{ record.book.book_name }}
+                        </td>
+
+                        <td>
+                            {{ record.book.author or "-" }}
+                        </td>
+
+                        <td>
+
+                            {% if record.previous_status == "Damaged" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Damaged
+                            </span>
+
+                            {% elif record.previous_status == "Lost" %}
+
+                            <span class="badge bg-danger">
+                                Lost
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ record.previous_status }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ record.reason }}
+                        </td>
+
+                        <td>
+                            {{ record.requester.username }}
+                        </td>
+
+                        <td
+                            class="text-nowrap"
+                            data-order="{{ record.requested_at.isoformat() if record.requested_at else '' }}"
+                        >
+                            {{ record.requested_at | discard_ist }}
+                        </td>
+
+                        <td>
+                            {{ record.reviewer.username if record.reviewer else "-" }}
+                        </td>
+
+                        <td
+                            class="text-nowrap"
+                            data-order="{{ record.reviewed_at.isoformat() if record.reviewed_at else '' }}"
+                        >
+                            {{ record.reviewed_at | discard_ist }}
+                        </td>
+
+                        <td>
+                            {{ record.authority_reference or "-" }}
+                        </td>
+
+                        <td>
+                            {{ record.review_remarks or "-" }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

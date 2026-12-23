@@ -26,6 +26,14 @@ from app.services.report_service import (
     generate_report_pdf,
 )
 
+from app.services.discard_report_service import (
+    get_discard_register,
+    format_discard_datetime,
+    generate_discard_report_csv,
+    generate_discard_report_excel,
+    generate_discard_report_pdf,
+)
+
 report_bp = Blueprint("report", __name__, url_prefix="/reports")
 
 
@@ -267,6 +275,169 @@ def export_report_pdf():
     )
 
     filename = f"{report_type}_report_{today.isoformat()}.pdf"
+
+    return send_file(
+        pdf_file,
+        as_attachment=True,
+        download_name=filename,
+        mimetype="application/pdf",
+    )
+
+
+def _get_discard_report_filters():
+    """Parse discard register filters from request arguments."""
+
+    start_date_value = request.args.get("start_date", "").strip()
+
+    end_date_value = request.args.get("end_date", "").strip()
+
+    accession_no = request.args.get("accession_no", "").strip()
+
+    previous_status = request.args.get("previous_status", "").strip()
+
+    start_date = date.fromisoformat(start_date_value) if start_date_value else None
+
+    end_date = date.fromisoformat(end_date_value) if end_date_value else None
+
+    return {
+        "start_date": start_date,
+        "end_date": end_date,
+        "accession_no": accession_no,
+        "previous_status": previous_status,
+    }
+
+
+@report_bp.route("/discard-register")
+@login_required
+@role_required("Admin", "Librarian")
+def discard_register():
+    """Display the official discard register."""
+
+    try:
+
+        filters = _get_discard_report_filters()
+
+        report_data = get_discard_register(**filters)
+
+    except ValueError as error:
+
+        flash(str(error), "danger")
+
+        return redirect(url_for("report.discard_register"))
+
+    summary = {
+        "total_discarded": len(report_data),
+        "previously_damaged": sum(
+            record.previous_status == "Damaged" for record in report_data
+        ),
+        "previously_lost": sum(
+            record.previous_status == "Lost" for record in report_data
+        ),
+        "previously_withdrawn": sum(
+            record.previous_status == "Withdrawn" for record in report_data
+        ),
+    }
+
+    return render_template(
+        "reports/discard_register.html",
+        report_data=report_data,
+        summary=summary,
+        filters=filters,
+    )
+
+
+@report_bp.app_template_filter("discard_ist")
+def format_discard_ist(value):
+    """Format discard timestamps for Jinja2 templates."""
+
+    return format_discard_datetime(value)
+
+
+@report_bp.route("/discard-register/export/csv")
+@login_required
+@role_required("Admin", "Librarian")
+def export_discard_report_csv():
+    """Export filtered discard records as CSV."""
+
+    try:
+
+        filters = _get_discard_report_filters()
+
+        report_data = get_discard_register(**filters)
+
+    except ValueError as error:
+
+        flash(str(error), "danger")
+
+        return redirect(url_for("report.discard_register"))
+
+    csv_data = generate_discard_report_csv(report_data)
+
+    filename = f"discard_register_{date.today().isoformat()}.csv"
+
+    return Response(
+        "\ufeff" + csv_data,
+        mimetype="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f"attachment; filename={filename}"},
+    )
+
+
+@report_bp.route("/discard-register/export/excel")
+@login_required
+@role_required("Admin", "Librarian")
+def export_discard_report_excel():
+    """Export filtered discard records as Excel."""
+
+    try:
+
+        filters = _get_discard_report_filters()
+
+        report_data = get_discard_register(**filters)
+
+    except ValueError as error:
+
+        flash(str(error), "danger")
+
+        return redirect(url_for("report.discard_register"))
+
+    excel_file = generate_discard_report_excel(report_data)
+
+    filename = f"discard_register_{date.today().isoformat()}.xlsx"
+
+    return send_file(
+        excel_file,
+        as_attachment=True,
+        download_name=filename,
+        mimetype=(
+            "application/vnd.openxmlformats-officedocument." "spreadsheetml.sheet"
+        ),
+    )
+
+
+@report_bp.route("/discard-register/export/pdf")
+@login_required
+@role_required("Admin", "Librarian")
+def export_discard_report_pdf():
+    """Export filtered discard records as PDF."""
+
+    try:
+
+        filters = _get_discard_report_filters()
+
+        report_data = get_discard_register(**filters)
+
+    except ValueError as error:
+
+        flash(str(error), "danger")
+
+        return redirect(url_for("report.discard_register"))
+
+    pdf_file = generate_discard_report_pdf(
+        report_data,
+        **filters,
+    )
+
+    filename = f"discard_register_{date.today().isoformat()}.pdf"
 
     return send_file(
         pdf_file,
