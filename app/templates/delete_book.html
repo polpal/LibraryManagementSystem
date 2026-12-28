@@ -1,0 +1,167 @@
+{% extends "base.html" %} {% block title %} Permanently Delete Book {% endblock %} {% block content
+%}
+
+<div class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-trash3 me-2"></i>
+                        Permanently Delete Book
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- Warning message -->
+
+                    <div class="alert alert-danger">
+                        <h6 class="alert-heading">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            Warning: This action is irreversible!
+                        </h6>
+
+                        <p class="mb-0">
+                            This book will be permanently removed from the library catalogue. A
+                            deletion audit record will be retained for future reference.
+                        </p>
+                    </div>
+
+                    <!-- Book information -->
+
+                    <h6 class="fw-bold mb-3">
+                        <i class="bi bi-book me-2"></i>
+                        Book Information
+                    </h6>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle">
+                            <tbody>
+                                <tr>
+                                    <th class="table-light w-25">Accession No.</th>
+                                    <td>{{ book.accession_no }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th class="table-light">Serial No.</th>
+                                    <td>{{ book.serial_no }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th class="table-light">Book Name</th>
+                                    <td>{{ book.book_name }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th class="table-light">Author</th>
+                                    <td>{{ book.author or "—" }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th class="table-light">Publisher</th>
+                                    <td>{{ book.publisher or "—" }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th class="table-light">Category</th>
+                                    <td>{{ book.category.name }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th class="table-light">Status</th>
+                                    <td>
+                                        <span class="badge bg-success"> {{ book.status }} </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Deletion restrictions -->
+
+                    <div class="alert alert-light border">
+                        <h6 class="fw-bold">Deletion restrictions</h6>
+
+                        <p class="small mb-2">
+                            Permanent deletion is permitted only for erroneous catalogue entries
+                            that have:
+                        </p>
+
+                        <ul class="small mb-0">
+                            <li>Available status</li>
+                            <li>No borrowing transaction history</li>
+                            <li>No lifecycle history</li>
+                            <li>No discard request history</li>
+                        </ul>
+                    </div>
+
+                    <!-- Deletion form -->
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }} {% for error in form.expected_serial_no.errors %}
+
+                        <div class="alert alert-danger">{{ error }}</div>
+
+                        {% endfor %}
+
+                        <!-- Reason -->
+
+                        <div class="mb-3">
+                            {{ form.reason.label(class="form-label fw-bold") }}
+
+                            <span class="text-danger">*</span>
+
+                            {{ form.reason( class="form-control", rows=4, maxlength=500,
+                            placeholder="Enter the reason for permanent deletion..." ) }} {% for
+                            error in form.reason.errors %}
+
+                            <div class="text-danger small mt-1">{{ error }}</div>
+
+                            {% endfor %}
+
+                            <div class="form-text">
+                                Maximum 500 characters. This reason will be retained in the deletion
+                                audit record.
+                            </div>
+                        </div>
+
+                        <!-- Confirmation checkbox -->
+
+                        <div class="form-check mb-4">
+                            {{ form.confirm_deletion( class="form-check-input" ) }} {{
+                            form.confirm_deletion.label( class="form-check-label fw-semibold" ) }}
+                            {% for error in form.confirm_deletion.errors %}
+
+                            <div class="text-danger small mt-1">{{ error }}</div>
+
+                            {% endfor %}
+                        </div>
+
+                        <hr />
+
+                        <!-- Action buttons -->
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('book.books') }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                id="permanentDeleteBtn"
+                                class="btn btn-danger"
+                                disabled
+                            >
+                                <i class="bi bi-trash3 me-1"></i>
+                                Permanently Delete
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

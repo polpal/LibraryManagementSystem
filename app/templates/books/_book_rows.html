@@ -90,6 +90,21 @@
             </a>
 
             {% endif %}
+
+            <!-- Permanent Book Deletion -->
+
+            {% if current_user.role == "Admin" and book.id in deletable_book_ids %}
+
+            <a
+                href="{{ url_for('book.delete_book', book_id=book.id) }}"
+                class="btn btn-sm btn-danger"
+                title="Permanently delete erroneous book record"
+            >
+                <i class="bi bi-trash3"></i>
+                Delete
+            </a>
+
+            {% endif %}
         </div>
     </td>
 

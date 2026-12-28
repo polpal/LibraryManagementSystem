@@ -578,3 +578,21 @@ function initializeRejectDiscardModal() {
         }
     });
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    const confirmCheckbox = document.getElementById("confirm_deletion");
+
+    const deleteButton = document.getElementById("permanentDeleteBtn");
+
+    if (!confirmCheckbox || !deleteButton) {
+        return;
+    }
+
+    function updateDeleteButton() {
+        deleteButton.disabled = !confirmCheckbox.checked;
+    }
+
+    confirmCheckbox.addEventListener("change", updateDeleteButton);
+
+    updateDeleteButton();
+});

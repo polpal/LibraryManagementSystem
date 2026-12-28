@@ -21,6 +21,12 @@ from app.services.book_status_service import (
 from app.services.book_lifecycle_service import (
     change_book_status,
 )
+from app.forms.book_deletion_form import BookDeletionForm
+
+from app.services.book_deletion_service import (
+    delete_book_permanently,
+    get_deletable_book_ids,
+)
 
 book_bp = Blueprint("book", __name__)
 
@@ -62,8 +68,8 @@ def books():
 
     # Discard request information
     pending_discard_book_ids = set()
-
     discard_eligible_statuses = set()
+    deletable_book_ids = set()
 
     # Only staff members require discard information
     if current_user.role in ("Admin", "Librarian"):
@@ -84,7 +90,8 @@ def books():
                 BookStatus.DISCARDED,
             )
         }
-
+    if current_user.role == "Admin":
+        deletable_book_ids = get_deletable_book_ids()
     template_name = "books/_book_rows.html" if partial else "books.html"
 
     return render_template(
@@ -94,6 +101,7 @@ def books():
         get_allowed_manual_statuses=get_allowed_manual_statuses,
         pending_discard_book_ids=pending_discard_book_ids,
         discard_eligible_statuses=discard_eligible_statuses,
+        deletable_book_ids=deletable_book_ids,
     )
 
 
@@ -232,6 +240,75 @@ def change_status(book_id):
 
     return render_template(
         "change_book_status.html",
+        form=form,
+        book=book,
+    )
+
+
+@book_bp.route(
+    "/books/delete/<int:book_id>",
+    methods=["GET", "POST"],
+)
+@login_required
+@role_required("Admin")
+def delete_book(book_id):
+
+    book = db.get_or_404(Book, book_id)
+
+    form = BookDeletionForm()
+
+    # Reject stale confirmation forms
+
+    if request.method == "POST":
+
+        if form.expected_serial_no.data != book.serial_no:
+
+            flash(
+                "Book identity has changed. " "Please refresh and try again.",
+                "danger",
+            )
+
+            return redirect(url_for("book.books"))
+
+    # Check deletion eligibility
+
+    if book.id not in get_deletable_book_ids(book.id):
+
+        flash(
+            "This book is not eligible for permanent deletion. "
+            "Only Available books without any historical "
+            "records can be permanently deleted.",
+            "warning",
+        )
+
+        return redirect(url_for("book.books"))
+
+    # Populate original book identity only on GET
+
+    if request.method == "GET":
+
+        form.expected_serial_no.data = book.serial_no
+
+    # Process validated deletion request
+
+    if form.validate_on_submit():
+
+        success, message = delete_book_permanently(
+            book_id=book_id,
+            reason=form.reason.data,
+            deleted_by=current_user.id,
+            expected_serial_no=form.expected_serial_no.data,
+        )
+
+        flash(
+            message,
+            "success" if success else "danger",
+        )
+
+        return redirect(url_for("book.books"))
+
+    return render_template(
+        "delete_book.html",
         form=form,
         book=book,
     )
