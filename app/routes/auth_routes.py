@@ -1,5 +1,7 @@
 import time
 
+from flask_babel import gettext as _
+
 from flask import (
     Blueprint,
     render_template,
@@ -52,15 +54,15 @@ def login():
 
         if not user:
 
-            flash("Invalid username", "danger")
+            flash(_("Invalid username"), "danger")
 
         elif user.status != "Active":
 
-            flash("Your account is inactive.", "danger")
+            flash(_("Your account is inactive."), "danger")
 
         elif not user.check_password(form.password.data):
 
-            flash("Invalid password", "danger")
+            flash(_("Invalid password"), "danger")
 
         else:
 
@@ -95,13 +97,13 @@ def login():
             if user.must_change_password:
 
                 flash(
-                    "You must change your password before continuing.",
+                    _("You must change your password before continuing."),
                     "warning",
                 )
 
                 return redirect(url_for("auth.change_password"))
 
-            flash("Login successful.", "success")
+            flash(_("Login successful."), "success")
 
             return redirect(url_for("dashboard.dashboard"))
 
@@ -124,7 +126,7 @@ def forgot_password():
             send_reset_email(user)
 
         flash(
-            "If the account details are valid, a reset link has been sent.",
+            _("If the account details are valid, a reset link has been sent."),
             "info",
         )
 
@@ -143,7 +145,7 @@ def reset_password(token):
 
     if not user:
 
-        flash("Invalid or expired reset link.", "danger")
+        flash(_("Invalid or expired reset link."), "danger")
 
         return redirect(url_for("auth.login"))
 
@@ -156,7 +158,7 @@ def reset_password(token):
         db.session.commit()
 
         flash(
-            "Password reset successful. Please login.",
+            _("Password reset successful. Please login."),
             "success",
         )
 
@@ -181,7 +183,7 @@ def change_password():
 
         db.session.commit()
 
-        flash("Password changed successfully.", "success")
+        flash(_("Password changed successfully."), "success")
 
         return redirect(url_for("dashboard.dashboard"))
 
@@ -206,7 +208,7 @@ def logout():
 
     logout_user()
 
-    flash("You have been logged out.", "success")
+    flash(_("You have been logged out."), "success")
 
     return redirect(url_for("auth.login"))
 
@@ -222,7 +224,7 @@ def confirm_login():
     # Check whether a pending login exists.
     if not pending_user_id or not pending_created_at:
 
-        flash("No pending login request found.", "warning")
+        flash(_("No pending login request found."), "warning")
 
         return redirect(url_for("auth.login"))
 
@@ -233,7 +235,7 @@ def confirm_login():
         session.pop("pending_login_created_at", None)
 
         flash(
-            "Login confirmation expired. Please login again.",
+            _("Login confirmation expired. Please login again."),
             "warning",
         )
 
@@ -248,7 +250,7 @@ def confirm_login():
             session.pop("pending_login_created_at", None)
 
             flash(
-                "Login cancelled. Existing session remains active.",
+                _("Login cancelled. Existing session remains active."),
                 "info",
             )
 
@@ -264,11 +266,12 @@ def confirm_login():
                 session.pop("pending_login_created_at", None)
 
                 flash(
-                    "Account is unavailable. Please login again.",
+                    _("Account is unavailable. Please login again."),
                     "danger",
                 )
 
                 return redirect(url_for("auth.login"))
+
             # Capture the previous active session token.
             old_token = user.active_session_token
 
@@ -301,14 +304,14 @@ def confirm_login():
             if user.must_change_password:
 
                 flash(
-                    "You must change your password before continuing.",
+                    _("You must change your password before continuing."),
                     "warning",
                 )
 
                 return redirect(url_for("auth.change_password"))
 
             flash(
-                "Previous session terminated. Login successful.",
+                _("Previous session terminated. Login successful."),
                 "success",
             )
 

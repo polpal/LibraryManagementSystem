@@ -7,12 +7,12 @@
 }
 
 .dashboard-header h2 {
-    color: #0d6efd;
+    color: var(--bs-primary-text-emphasis);
     margin-bottom: 5px;
 }
 
 .dashboard-header p {
-    color: #555;
+    color: var(--bs-secondary-color);
 }
 
 .dashboard-header .badge {
@@ -24,10 +24,9 @@
 /* ==============================
    Today's Status
    ============================== */
-
 .dashboard-status {
     border: none;
-    border-left: 5px solid #0d6efd;
+    border-left: 5px solid var(--bs-primary-text-emphasis);
     border-radius: 10px;
 }
 
@@ -238,9 +237,10 @@
 }
 
 .dashboard-transactions .card-header {
-    background: #f8f9fa;
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
 
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--bs-border-color);
 
     padding: 15px 20px;
 }

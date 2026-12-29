@@ -1,4 +1,6 @@
 from flask_wtf import FlaskForm
+from flask_babel import lazy_gettext as _l
+
 from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import DataRequired, Length
 
@@ -6,22 +8,18 @@ from wtforms.validators import DataRequired, Length
 class LoginForm(FlaskForm):
 
     username = StringField(
-        "Username",
-        render_kw={"placeholder": "Enter username"},
+        _l("Username"),
+        render_kw={"placeholder": _l("Enter Username")},
         validators=[
-            DataRequired(),
-            Length(max=50)
-        ]
+            DataRequired(message=_l("Username is required.")),
+            Length(max=50, message=_l("Username cannot exceed 50 characters.")),
+        ],
     )
 
     password = PasswordField(
-        "Password",
-         render_kw={"placeholder": "Enter password"},
-        validators=[
-            DataRequired()
-        ]
+        _l("Password"),
+        render_kw={"placeholder": _l("Enter Password")},
+        validators=[DataRequired(message=_l("Password is required."))],
     )
 
-    submit = SubmitField(
-        "Login"
-    )
+    submit = SubmitField(_l("Login"))

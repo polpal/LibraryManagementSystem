@@ -24,3 +24,15 @@ class Config:
 
     MAIL_DEFAULT_SENDER = os.getenv("MAIL_DEFAULT_SENDER")
     APP_BASE_URL = os.getenv("APP_BASE_URL")
+
+    # Multilingual configuration
+    BABEL_DEFAULT_LOCALE = "en"
+    BABEL_DEFAULT_TIMEZONE = "Asia/Kolkata"
+
+    BABEL_TRANSLATION_DIRECTORIES = os.path.join(BASE_DIR, "app", "translations")
+
+    LANGUAGES = {
+        "en": "English",
+        "bn": "বাংলা",
+        "hi": "हिन्दी",
+    }

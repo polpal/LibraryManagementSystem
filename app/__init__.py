@@ -14,7 +14,9 @@ login_manager = LoginManager()
 from .models import User
 from .routes.auth_routes import auth_bp
 from flask import session
-from .extensions import mail, socketio
+from .extensions import mail, socketio, babel
+from .utils.locale_manager import get_locale
+from flask_babel import get_locale as get_active_locale
 
 migrate = Migrate()
 
@@ -41,6 +43,7 @@ def create_app(test_config=None):
     migrate.init_app(app, db)
     mail.init_app(app)
     socketio.init_app(app)
+    babel.init_app(app, locale_selector=get_locale)
     csrf.init_app(app)
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
@@ -58,6 +61,7 @@ def create_app(test_config=None):
     from .routes.public_routes import public_bp
     from .routes.settings_routes import settings_bp
     from .routes.report_routes import report_bp
+    from .routes.language_routes import language_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(member_bp)
@@ -73,6 +77,7 @@ def create_app(test_config=None):
     app.register_blueprint(public_bp)
     app.register_blueprint(settings_bp)
     app.register_blueprint(report_bp)
+    app.register_blueprint(language_bp)
 
     @app.after_request
     def prevent_browser_cache(response):
@@ -122,5 +127,13 @@ def create_app(test_config=None):
             menus = []
 
         return {"user_menus": menus}
+
+    @app.context_processor
+    def inject_language_context():
+
+        return {
+            "current_language": str(get_active_locale()),
+            "supported_languages": app.config["LANGUAGES"],
+        }
 
     return app

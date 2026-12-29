@@ -1,0 +1,200 @@
+/* =========================================
+   Integrated Navbar Accessibility Controls
+========================================= */
+
+.accessibility-toolbar {
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.875rem;
+}
+
+.accessibility-toolbar .accessibility-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+}
+
+/* Font Size Controls */
+
+.accessibility-font-controls {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+/* Common Buttons */
+
+.accessibility-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 5px 6px;
+    font-size: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.accessibility-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.accessibility-btn:focus-visible {
+    outline: 2px solid #e5bd63;
+    outline-offset: 2px;
+}
+
+/* Theme Control */
+
+.accessibility-theme-controls {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    padding-left: 8px;
+}
+
+/* Language Control */
+
+.accessibility-language {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    padding-left: 8px;
+}
+
+.language-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Language Symbol */
+
+.language-symbol {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.language-symbol span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 22px;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+}
+
+.language-symbol span:first-child {
+    font-size: 1rem;
+}
+
+.language-symbol span:last-child {
+    font-size: 0.8rem;
+    margin-left: -3px;
+    background-color: #ffffff;
+    color: #0b303b;
+}
+
+/* Language Dropdown */
+
+.accessibility-language .dropdown-menu {
+    min-width: 150px;
+    padding: 5px;
+}
+
+.accessibility-language .dropdown-item {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+/* Separation from User Menu */
+
+.accessibility-nav-item {
+    margin-right: 10px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 1199.98px) {
+
+    .accessibility-nav-item {
+        margin: 10px 0;
+    }
+
+    .accessibility-toolbar .accessibility-container {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .accessibility-language .dropdown-menu {
+        position: absolute;
+    }
+}
+
+/* Font Size Controls */
+
+.accessibility-font-controls .accessibility-btn {
+    font-weight: 600;
+}
+
+.accessibility-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.accessibility-btn:disabled:hover {
+    background-color: transparent;
+}
+
+/* Remove unwanted navbar list markers */
+
+.custom-navbar .navbar-nav,
+.custom-navbar .navbar-nav > li,
+.accessibility-toolbar .dropdown-menu,
+.accessibility-toolbar .dropdown-menu > li {
+    list-style: none;
+}
+
+.custom-navbar .navbar-nav > li::marker,
+.accessibility-toolbar .dropdown-menu > li::marker {
+    content: "";
+}
+
+/* Prevent list markers on main navbar items */
+
+.custom-navbar li.nav-item {
+    display: block;
+    list-style: none !important;
+}
+
+/* Dark / Light Mode Toggle */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+#themeIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#themeIcon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}

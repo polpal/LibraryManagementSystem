@@ -1,0 +1,125 @@
+<div class="accessibility-toolbar">
+    <div class="container accessibility-container">
+        <!-- Font Size Controls -->
+        <div class="accessibility-font-controls">
+           
+            <button
+                type="button"
+                id="fontDecrease"
+                class="accessibility-btn"
+                title="{{ _('Decrease font size') }}"
+                aria-label="{{ _('Decrease font size') }}"
+            >
+                A-
+            </button>
+
+            <button
+                type="button"
+                id="fontReset"
+                class="accessibility-btn"
+                title="{{ _('Reset font size') }}"
+                aria-label="{{ _('Reset font size') }}"
+            >
+                A
+            </button>
+
+            <button
+                type="button"
+                id="fontIncrease"
+                class="accessibility-btn"
+                title="{{ _('Increase font size') }}"
+                aria-label="{{ _('Increase font size') }}"
+            >
+                A+
+            </button>
+        </div>
+
+        <!-- Theme Control -->
+<div class="accessibility-theme-controls">
+
+    <button
+        type="button"
+        id="themeToggle"
+        class="accessibility-btn theme-toggle"
+        data-dark-label="{{ _('Switch to dark mode') }}"
+        data-light-label="{{ _('Switch to light mode') }}"
+        aria-label="{{ _('Switch to dark mode') }}"
+        title="{{ _('Switch to dark mode') }}"
+    >
+        <span id="themeIcon" aria-hidden="true">
+
+            <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path
+                    d="M20.9 13.35A9 9 0 0 1
+                       10.65 3.1 9 9 0 1 0
+                       20.9 13.35Z"
+                />
+            </svg>
+
+        </span>
+    </button>
+
+</div>
+
+        <!-- Language Control -->
+        <div class="accessibility-language dropdown">
+            <button
+                type="button"
+                class="accessibility-btn language-toggle"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="{{ _('Select language') }}"
+                title="{{ _('Select language') }}"
+            >
+                <span class="language-symbol" aria-hidden="true">
+                    <span>अ</span>
+                    <span>A</span>
+                </span>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+                {% for code, name in supported_languages.items() %}
+
+                <li>
+                    <form method="POST" action="{{ url_for('language.set_language') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                        <input type="hidden" name="language" value="{{ code }}" />
+
+                        <input
+                            type="hidden"
+                            name="next_url"
+                            value="{{ request.full_path if request.query_string else request.path }}"
+                        />
+
+                        <button
+                            type="submit"
+                            class="dropdown-item {% if current_language == code %}active{% endif %}"
+                            lang="{{ code }}"
+                            {% if current_language == code%}
+                            aria-current="true"
+                            {%
+                            endif
+                            %}
+                        >
+                            {{ name }} {% if current_language == code %}
+                            <span class="float-end">✓</span>
+                            {% endif %}
+                        </button>
+                    </form>
+                </li>
+
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>

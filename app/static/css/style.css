@@ -1,9 +1,10 @@
 body {
-    background-color: #f8f9fa;
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
 }
 
 h1 {
-    color: #0d6efd;
+    color: var(--bs-primary-text-emphasis);
     text-align: center;
     margin-top: 40px;
 }
@@ -76,34 +77,68 @@ h1 {
    Authenticated Navbar
    ============================== */
 
-.authenticated-navbar .container {
-    position: relative;
+.authenticated-navbar > .container {
     margin-top: 0;
     min-height: 60px;
+    max-width: 100%;
+    padding-left: 30px;
+    padding-right: 30px;
 }
 
-@media (min-width: 992px) {
-    .authenticated-navbar .container {
-        max-width: 100%;
-        padding-left: 30px;
-        padding-right: 30px;
+.custom-navbar .navbar-brand {
+    position: static;
+    transform: none;
+    min-width: 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: normal;
+}
+
+.custom-navbar .navbar-brand img {
+    position: static;
+    flex-shrink: 0;
+}
+
+.custom-navbar .navbar-brand span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.authenticated-navbar .navbar-brand {
+    font-size: 1.8rem;
+}
+
+.custom-navbar .navbar-toggler {
+    flex-shrink: 0;
+}
+
+/* Expanded Navbar */
+
+@media (min-width: 1200px) {
+
+    .custom-navbar .navbar-brand {
+        flex: 1 1 auto;
+        margin-right: 20px;
     }
 
-    .authenticated-navbar .navbar-brand {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        margin-right: 0;
-        font-size: 1.8rem;
-        font-weight: 700;
-        letter-spacing: 0.5px;
+    .custom-navbar .navbar-collapse {
+        flex: 0 0 auto;
+    }
+}
+
+/* Collapsed Navbar */
+
+@media (max-width: 1199.98px) {
+
+    .custom-navbar .navbar-brand {
+        flex: 1 1 0;
+        font-size: 1.25rem;
+        margin-right: 10px;
     }
 
-    .authenticated-navbar .navbar-brand img {
-        position: absolute;
-        right: 100%;
-        margin-right: 12px !important;
+    .authenticated-navbar > .container {
+        padding-left: 15px;
+        padding-right: 15px;
     }
 }
 
@@ -151,4 +186,45 @@ h1 {
 .library-table tbody td {
     text-align: center !important;
     vertical-align: middle !important;
+}
+
+/* =========================================
+   Centred Authenticated Navbar
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .authenticated-navbar > .container {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.4fr)
+            minmax(0, 1fr);
+
+        align-items: center;
+        column-gap: 15px;
+    }
+
+    .authenticated-navbar .navbar-brand {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        justify-content: center;
+        margin: 0;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .authenticated-navbar .navbar-collapse {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .authenticated-navbar .navbar-nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
 }

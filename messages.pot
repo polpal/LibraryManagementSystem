@@ -1,0 +1,161 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 18:55+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: app/forms/login_form.py:11
+msgid "Username"
+msgstr ""
+
+#: app/forms/login_form.py:12 app/templates/auth/login.html:48
+msgid "Enter Username"
+msgstr ""
+
+#: app/forms/login_form.py:14
+msgid "Username is required."
+msgstr ""
+
+#: app/forms/login_form.py:15
+msgid "Username cannot exceed 50 characters."
+msgstr ""
+
+#: app/forms/login_form.py:20
+msgid "Password"
+msgstr ""
+
+#: app/forms/login_form.py:21 app/templates/auth/login.html:53
+msgid "Enter Password"
+msgstr ""
+
+#: app/forms/login_form.py:22
+msgid "Password is required."
+msgstr ""
+
+#: app/forms/login_form.py:25 app/templates/auth/login.html:4
+msgid "Login"
+msgstr ""
+
+#: app/routes/auth_routes.py:57
+msgid "Invalid username"
+msgstr ""
+
+#: app/routes/auth_routes.py:61
+msgid "Your account is inactive."
+msgstr ""
+
+#: app/routes/auth_routes.py:65
+msgid "Invalid password"
+msgstr ""
+
+#: app/routes/auth_routes.py:100 app/routes/auth_routes.py:307
+msgid "You must change your password before continuing."
+msgstr ""
+
+#: app/routes/auth_routes.py:106
+msgid "Login successful."
+msgstr ""
+
+#: app/routes/auth_routes.py:129
+msgid "If the account details are valid, a reset link has been sent."
+msgstr ""
+
+#: app/routes/auth_routes.py:148
+msgid "Invalid or expired reset link."
+msgstr ""
+
+#: app/routes/auth_routes.py:161
+msgid "Password reset successful. Please login."
+msgstr ""
+
+#: app/routes/auth_routes.py:186
+msgid "Password changed successfully."
+msgstr ""
+
+#: app/routes/auth_routes.py:211
+msgid "You have been logged out."
+msgstr ""
+
+#: app/routes/auth_routes.py:227
+msgid "No pending login request found."
+msgstr ""
+
+#: app/routes/auth_routes.py:238
+msgid "Login confirmation expired. Please login again."
+msgstr ""
+
+#: app/routes/auth_routes.py:253
+msgid "Login cancelled. Existing session remains active."
+msgstr ""
+
+#: app/routes/auth_routes.py:269
+msgid "Account is unavailable. Please login again."
+msgstr ""
+
+#: app/routes/auth_routes.py:314
+msgid "Previous session terminated. Login successful."
+msgstr ""
+
+#: app/templates/auth/login.html:12 app/templates/auth/login.html:34
+msgid "Library Logo"
+msgstr ""
+
+#: app/templates/auth/login.html:22
+msgid "Home"
+msgstr ""
+
+#: app/templates/auth/login.html:38
+msgid "Library Management System"
+msgstr ""
+
+#: app/templates/auth/login.html:40
+msgid "Please login to continue"
+msgstr ""
+
+#: app/templates/auth/login.html:58
+msgid "Forgot Password?"
+msgstr ""
+
+#: app/templates/includes/accessibility_toolbar.html:10
+#: app/templates/includes/accessibility_toolbar.html:11
+msgid "Decrease font size"
+msgstr ""
+
+#: app/templates/includes/accessibility_toolbar.html:20
+#: app/templates/includes/accessibility_toolbar.html:21
+msgid "Reset font size"
+msgstr ""
+
+#: app/templates/includes/accessibility_toolbar.html:30
+#: app/templates/includes/accessibility_toolbar.html:31
+msgid "Increase font size"
+msgstr ""
+
+#: app/templates/includes/accessibility_toolbar.html:44
+#: app/templates/includes/accessibility_toolbar.html:46
+#: app/templates/includes/accessibility_toolbar.html:47
+msgid "Switch to dark mode"
+msgstr ""
+
+#: app/templates/includes/accessibility_toolbar.html:45
+msgid "Switch to light mode"
+msgstr ""
+
+#: app/templates/includes/accessibility_toolbar.html:80
+#: app/templates/includes/accessibility_toolbar.html:81
+msgid "Select language"
+msgstr ""
+

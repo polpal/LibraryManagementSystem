@@ -3,9 +3,19 @@
    Application Sidebar Layout
    ============================ */
 
+/* Application Theme Variables */
+
+:root {
+    --lms-content-bg: #f5f7fb;
+}
+
+[data-bs-theme="dark"] {
+    --lms-content-bg: #121820;
+}
 
 .app-layout {
-    background-color: #f5f7fb;
+    background-color: var(--lms-content-bg);
+    color: var(--bs-body-color);
     align-items: stretch;
 }
 

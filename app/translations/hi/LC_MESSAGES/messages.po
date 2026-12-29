@@ -1,0 +1,162 @@
+
+# Hindi translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 18:55+0530\n"
+"PO-Revision-Date: 2026-12-29 18:00+0530\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: hi\n"
+"Language-Team: hi <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: app/forms/login_form.py:11
+msgid "Username"
+msgstr "उपयोगकर्ता नाम"
+
+#: app/forms/login_form.py:12 app/templates/auth/login.html:48
+msgid "Enter Username"
+msgstr "उपयोगकर्ता नाम दर्ज करें"
+
+#: app/forms/login_form.py:14
+msgid "Username is required."
+msgstr "उपयोगकर्ता नाम दर्ज करना अनिवार्य है।"
+
+#: app/forms/login_form.py:15
+msgid "Username cannot exceed 50 characters."
+msgstr "उपयोगकर्ता नाम 50 अक्षरों से अधिक नहीं हो सकता।"
+
+#: app/forms/login_form.py:20
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: app/forms/login_form.py:21 app/templates/auth/login.html:53
+msgid "Enter Password"
+msgstr "पासवर्ड दर्ज करें"
+
+#: app/forms/login_form.py:22
+msgid "Password is required."
+msgstr "पासवर्ड दर्ज करना अनिवार्य है।"
+
+#: app/forms/login_form.py:25 app/templates/auth/login.html:4
+msgid "Login"
+msgstr "लॉगिन"
+
+#: app/routes/auth_routes.py:57
+msgid "Invalid username"
+msgstr "अमान्य उपयोगकर्ता नाम"
+
+#: app/routes/auth_routes.py:61
+msgid "Your account is inactive."
+msgstr "आपका खाता निष्क्रिय है।"
+
+#: app/routes/auth_routes.py:65
+msgid "Invalid password"
+msgstr "अमान्य पासवर्ड"
+
+#: app/routes/auth_routes.py:100 app/routes/auth_routes.py:307
+msgid "You must change your password before continuing."
+msgstr "आगे बढ़ने से पहले आपको अपना पासवर्ड बदलना होगा।"
+
+#: app/routes/auth_routes.py:106
+msgid "Login successful."
+msgstr "लॉगिन सफल रहा।"
+
+#: app/routes/auth_routes.py:129
+msgid "If the account details are valid, a reset link has been sent."
+msgstr "यदि खाते का विवरण सही है, तो पासवर्ड रीसेट करने का लिंक भेज दिया गया है।"
+
+#: app/routes/auth_routes.py:148
+msgid "Invalid or expired reset link."
+msgstr "पासवर्ड रीसेट लिंक अमान्य है या उसकी वैधता समाप्त हो गई है।"
+
+#: app/routes/auth_routes.py:161
+msgid "Password reset successful. Please login."
+msgstr "पासवर्ड सफलतापूर्वक रीसेट हो गया है। कृपया लॉगिन करें।"
+
+#: app/routes/auth_routes.py:186
+msgid "Password changed successfully."
+msgstr "पासवर्ड सफलतापूर्वक बदल दिया गया है।"
+
+#: app/routes/auth_routes.py:211
+msgid "You have been logged out."
+msgstr "आप लॉगआउट हो गए हैं।"
+
+#: app/routes/auth_routes.py:227
+msgid "No pending login request found."
+msgstr "कोई लंबित लॉगिन अनुरोध नहीं मिला।"
+
+#: app/routes/auth_routes.py:238
+msgid "Login confirmation expired. Please login again."
+msgstr "लॉगिन की पुष्टि करने की समय-सीमा समाप्त हो गई है। कृपया पुनः लॉगिन करें।"
+
+#: app/routes/auth_routes.py:253
+msgid "Login cancelled. Existing session remains active."
+msgstr "लॉगिन रद्द कर दिया गया है। वर्तमान सत्र सक्रिय है।"
+
+#: app/routes/auth_routes.py:269
+msgid "Account is unavailable. Please login again."
+msgstr "खाता उपलब्ध नहीं है। कृपया पुनः लॉगिन करें।"
+
+#: app/routes/auth_routes.py:314
+msgid "Previous session terminated. Login successful."
+msgstr "पिछला सत्र समाप्त कर दिया गया है। लॉगिन सफल रहा।"
+
+#: app/templates/auth/login.html:12 app/templates/auth/login.html:34
+msgid "Library Logo"
+msgstr "पुस्तकालय का लोगो"
+
+#: app/templates/auth/login.html:22
+msgid "Home"
+msgstr "मुख्य पृष्ठ"
+
+#: app/templates/auth/login.html:38
+msgid "Library Management System"
+msgstr "पुस्तकालय प्रबंधन प्रणाली"
+
+#: app/templates/auth/login.html:40
+msgid "Please login to continue"
+msgstr "कृपया लॉगिन करें"
+
+#: app/templates/auth/login.html:58
+msgid "Forgot Password?"
+msgstr "पासवर्ड भूल गए?"
+
+#: app/templates/includes/accessibility_toolbar.html:10
+#: app/templates/includes/accessibility_toolbar.html:11
+msgid "Decrease font size"
+msgstr "अक्षरों का आकार घटाएँ"
+
+#: app/templates/includes/accessibility_toolbar.html:20
+#: app/templates/includes/accessibility_toolbar.html:21
+msgid "Reset font size"
+msgstr "अक्षरों का आकार सामान्य करें"
+
+#: app/templates/includes/accessibility_toolbar.html:30
+#: app/templates/includes/accessibility_toolbar.html:31
+msgid "Increase font size"
+msgstr "अक्षरों का आकार बढ़ाएँ"
+
+#: app/templates/includes/accessibility_toolbar.html:44
+#: app/templates/includes/accessibility_toolbar.html:46
+#: app/templates/includes/accessibility_toolbar.html:47
+msgid "Switch to dark mode"
+msgstr "डार्क मोड चालू करें"
+
+#: app/templates/includes/accessibility_toolbar.html:45
+msgid "Switch to light mode"
+msgstr "लाइट मोड चालू करें"
+
+#: app/templates/includes/accessibility_toolbar.html:80
+#: app/templates/includes/accessibility_toolbar.html:81
+msgid "Select language"
+msgstr "भाषा चुनें"

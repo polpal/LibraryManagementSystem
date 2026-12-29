@@ -1,0 +1,162 @@
+
+# Bangla translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 18:55+0530\n"
+"PO-Revision-Date: 2026-12-29 18:00+0530\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: bn\n"
+"Language-Team: bn <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: app/forms/login_form.py:11
+msgid "Username"
+msgstr "ব্যবহারকারীর নাম"
+
+#: app/forms/login_form.py:12 app/templates/auth/login.html:48
+msgid "Enter Username"
+msgstr "ব্যবহারকারীর নাম লিখুন"
+
+#: app/forms/login_form.py:14
+msgid "Username is required."
+msgstr "ব্যবহারকারীর নাম লেখা আবশ্যক।"
+
+#: app/forms/login_form.py:15
+msgid "Username cannot exceed 50 characters."
+msgstr "ব্যবহারকারীর নাম ৫০ অক্ষরের বেশি হতে পারবে না।"
+
+#: app/forms/login_form.py:20
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#: app/forms/login_form.py:21 app/templates/auth/login.html:53
+msgid "Enter Password"
+msgstr "পাসওয়ার্ড লিখুন"
+
+#: app/forms/login_form.py:22
+msgid "Password is required."
+msgstr "পাসওয়ার্ড লেখা আবশ্যক।"
+
+#: app/forms/login_form.py:25 app/templates/auth/login.html:4
+msgid "Login"
+msgstr "লগইন"
+
+#: app/routes/auth_routes.py:57
+msgid "Invalid username"
+msgstr "ব্যবহারকারীর নাম সঠিক নয়"
+
+#: app/routes/auth_routes.py:61
+msgid "Your account is inactive."
+msgstr "আপনার অ্যাকাউন্টটি নিষ্ক্রিয়।"
+
+#: app/routes/auth_routes.py:65
+msgid "Invalid password"
+msgstr "পাসওয়ার্ড সঠিক নয়"
+
+#: app/routes/auth_routes.py:100 app/routes/auth_routes.py:307
+msgid "You must change your password before continuing."
+msgstr "এগিয়ে যাওয়ার আগে আপনাকে পাসওয়ার্ড পরিবর্তন করতে হবে।"
+
+#: app/routes/auth_routes.py:106
+msgid "Login successful."
+msgstr "সফলভাবে লগইন হয়েছে।"
+
+#: app/routes/auth_routes.py:129
+msgid "If the account details are valid, a reset link has been sent."
+msgstr "অ্যাকাউন্টের তথ্য সঠিক হলে পাসওয়ার্ড পুনর্নির্ধারণের লিঙ্ক পাঠানো হয়েছে।"
+
+#: app/routes/auth_routes.py:148
+msgid "Invalid or expired reset link."
+msgstr "পাসওয়ার্ড পুনর্নির্ধারণের লিঙ্কটি অবৈধ অথবা মেয়াদ উত্তীর্ণ।"
+
+#: app/routes/auth_routes.py:161
+msgid "Password reset successful. Please login."
+msgstr "পাসওয়ার্ড সফলভাবে পুনর্নির্ধারণ করা হয়েছে। অনুগ্রহ করে লগইন করুন।"
+
+#: app/routes/auth_routes.py:186
+msgid "Password changed successfully."
+msgstr "পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।"
+
+#: app/routes/auth_routes.py:211
+msgid "You have been logged out."
+msgstr "আপনি লগআউট করেছেন।"
+
+#: app/routes/auth_routes.py:227
+msgid "No pending login request found."
+msgstr "কোনো অপেক্ষমাণ লগইন অনুরোধ পাওয়া যায়নি।"
+
+#: app/routes/auth_routes.py:238
+msgid "Login confirmation expired. Please login again."
+msgstr "লগইন নিশ্চিতকরণের মেয়াদ শেষ হয়েছে। অনুগ্রহ করে পুনরায় লগইন করুন।"
+
+#: app/routes/auth_routes.py:253
+msgid "Login cancelled. Existing session remains active."
+msgstr "লগইন বাতিল করা হয়েছে। বর্তমান সেশনটি সক্রিয় রয়েছে।"
+
+#: app/routes/auth_routes.py:269
+msgid "Account is unavailable. Please login again."
+msgstr "অ্যাকাউন্টটি বর্তমানে উপলব্ধ নয়। অনুগ্রহ করে পুনরায় লগইন করুন।"
+
+#: app/routes/auth_routes.py:314
+msgid "Previous session terminated. Login successful."
+msgstr "পূর্ববর্তী সেশনটি বন্ধ করা হয়েছে। সফলভাবে লগইন হয়েছে।"
+
+#: app/templates/auth/login.html:12 app/templates/auth/login.html:34
+msgid "Library Logo"
+msgstr "গ্রন্থাগারের লোগো"
+
+#: app/templates/auth/login.html:22
+msgid "Home"
+msgstr "হোম"
+
+#: app/templates/auth/login.html:38
+msgid "Library Management System"
+msgstr "গ্রন্থাগার ব্যবস্থাপনা ব্যবস্থা"
+
+#: app/templates/auth/login.html:40
+msgid "Please login to continue"
+msgstr "অনুগ্রহ করে লগইন করুন"
+
+#: app/templates/auth/login.html:58
+msgid "Forgot Password?"
+msgstr "পাসওয়ার্ড ভুলে গেছেন?"
+
+#: app/templates/includes/accessibility_toolbar.html:10
+#: app/templates/includes/accessibility_toolbar.html:11
+msgid "Decrease font size"
+msgstr "অক্ষরের আকার কমান"
+
+#: app/templates/includes/accessibility_toolbar.html:20
+#: app/templates/includes/accessibility_toolbar.html:21
+msgid "Reset font size"
+msgstr "অক্ষরের আকার স্বাভাবিক করুন"
+
+#: app/templates/includes/accessibility_toolbar.html:30
+#: app/templates/includes/accessibility_toolbar.html:31
+msgid "Increase font size"
+msgstr "অক্ষরের আকার বাড়ান"
+
+#: app/templates/includes/accessibility_toolbar.html:44
+#: app/templates/includes/accessibility_toolbar.html:46
+#: app/templates/includes/accessibility_toolbar.html:47
+msgid "Switch to dark mode"
+msgstr "ডার্ক মোড চালু করুন"
+
+#: app/templates/includes/accessibility_toolbar.html:45
+msgid "Switch to light mode"
+msgstr "লাইট মোড চালু করুন"
+
+#: app/templates/includes/accessibility_toolbar.html:80
+#: app/templates/includes/accessibility_toolbar.html:81
+msgid "Select language"
+msgstr "ভাষা নির্বাচন করুন"
