@@ -1,4 +1,4 @@
-from flask import Flask, flash
+from flask import Flask, app, flash
 from config import Config
 from .models import db
 from .utils import database
@@ -17,6 +17,9 @@ from flask import session
 from .extensions import mail, socketio, babel
 from .utils.locale_manager import get_locale
 from flask_babel import get_locale as get_active_locale
+from .utils.locale_manager import get_locale
+from flask_babel import get_locale as get_active_locale
+from .utils.menu_translation import translate_menu_name
 
 migrate = Migrate()
 
@@ -44,6 +47,8 @@ def create_app(test_config=None):
     mail.init_app(app)
     socketio.init_app(app)
     babel.init_app(app, locale_selector=get_locale)
+    # Register menu translation utility with Jinja2.
+    app.jinja_env.globals["translate_menu_name"] = translate_menu_name
     csrf.init_app(app)
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"

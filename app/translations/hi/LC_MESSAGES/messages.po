@@ -1,4 +1,3 @@
-
 # Hindi translations for PROJECT.
 # Copyright (C) 2026 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
@@ -8,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 18:55+0530\n"
+"POT-Creation-Date: 2026-12-31 12:15+0530\n"
 "PO-Revision-Date: 2026-12-29 18:00+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -18,38 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
-
-#: app/forms/login_form.py:11
-msgid "Username"
-msgstr "उपयोगकर्ता नाम"
-
-#: app/forms/login_form.py:12 app/templates/auth/login.html:48
-msgid "Enter Username"
-msgstr "उपयोगकर्ता नाम दर्ज करें"
-
-#: app/forms/login_form.py:14
-msgid "Username is required."
-msgstr "उपयोगकर्ता नाम दर्ज करना अनिवार्य है।"
-
-#: app/forms/login_form.py:15
-msgid "Username cannot exceed 50 characters."
-msgstr "उपयोगकर्ता नाम 50 अक्षरों से अधिक नहीं हो सकता।"
-
-#: app/forms/login_form.py:20
-msgid "Password"
-msgstr "पासवर्ड"
-
-#: app/forms/login_form.py:21 app/templates/auth/login.html:53
-msgid "Enter Password"
-msgstr "पासवर्ड दर्ज करें"
-
-#: app/forms/login_form.py:22
-msgid "Password is required."
-msgstr "पासवर्ड दर्ज करना अनिवार्य है।"
-
-#: app/forms/login_form.py:25 app/templates/auth/login.html:4
-msgid "Login"
-msgstr "लॉगिन"
 
 #: app/routes/auth_routes.py:57
 msgid "Invalid username"
@@ -111,21 +78,72 @@ msgstr "खाता उपलब्ध नहीं है। कृपया �
 msgid "Previous session terminated. Login successful."
 msgstr "पिछला सत्र समाप्त कर दिया गया है। लॉगिन सफल रहा।"
 
+#: app/templates/auth/login.html:38 app/templates/base.html:15
+#: app/templates/base.html:77 app/templates/base.html:351
+#: app/templates/base.html:359
+msgid "Library Management System"
+msgstr "पुस्तकालय प्रबंधन प्रणाली"
+
 #: app/templates/auth/login.html:12 app/templates/auth/login.html:34
+#: app/templates/base.html:71
 msgid "Library Logo"
 msgstr "पुस्तकालय का लोगो"
 
-#: app/templates/auth/login.html:22
+#: app/templates/base.html:88
+msgid "Toggle navigation"
+msgstr "नेविगेशन खोलें या बंद करें"
+
+#: app/templates/base.html:123
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+#: app/templates/base.html:152
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+#: app/templates/base.html:161
+msgid "Change Password"
+msgstr "पासवर्ड बदलें"
+
+#: app/templates/base.html:176
+msgid "Logout"
+msgstr "लॉगआउट"
+
+#: app/templates/auth/login.html:22 app/templates/base.html:192
 msgid "Home"
 msgstr "मुख्य पृष्ठ"
 
-#: app/templates/auth/login.html:38
-msgid "Library Management System"
-msgstr "पुस्तकालय प्रबंधन प्रणाली"
+#: app/templates/base.html:200
+msgid "About Us"
+msgstr "हमारे बारे में"
+
+#: app/templates/base.html:206
+msgid "Contact Us"
+msgstr "संपर्क करें"
+
+#: app/templates/auth/login.html:4 app/templates/base.html:217
+msgid "Login"
+msgstr "लॉगिन"
+
+#: app/templates/base.html:254
+msgid "LIBRARY MENU"
+msgstr "पुस्तकालय मेनू"
+
+#: app/templates/base.html:313
+msgid "Close"
+msgstr "बंद करें"
 
 #: app/templates/auth/login.html:40
 msgid "Please login to continue"
 msgstr "कृपया लॉगिन करें"
+
+#: app/templates/auth/login.html:48
+msgid "Enter Username"
+msgstr "उपयोगकर्ता नाम दर्ज करें"
+
+#: app/templates/auth/login.html:53
+msgid "Enter Password"
+msgstr "पासवर्ड दर्ज करें"
 
 #: app/templates/auth/login.html:58
 msgid "Forgot Password?"
@@ -160,3 +178,63 @@ msgstr "लाइट मोड चालू करें"
 #: app/templates/includes/accessibility_toolbar.html:81
 msgid "Select language"
 msgstr "भाषा चुनें"
+
+#: app/utils/menu_translation.py:12
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+#: app/utils/menu_translation.py:13
+msgid "Books"
+msgstr "पुस्तकें"
+
+#: app/utils/menu_translation.py:14
+msgid "Members"
+msgstr "सदस्य"
+
+#: app/utils/menu_translation.py:15
+msgid "Issued Books"
+msgstr "जारी पुस्तकें"
+
+#: app/utils/menu_translation.py:16
+msgid "Issue Book"
+msgstr "पुस्तक जारी करें"
+
+#: app/utils/menu_translation.py:17
+msgid "Users"
+msgstr "उपयोगकर्ता"
+
+#: app/utils/menu_translation.py:18
+msgid "Categories"
+msgstr "श्रेणियाँ"
+
+#: app/utils/menu_translation.py:19
+msgid "My Books"
+msgstr "मेरी पुस्तकें"
+
+#: app/utils/menu_translation.py:20
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: app/utils/menu_translation.py:21
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+#: app/utils/menu_translation.py:22
+msgid "Discard Requests"
+msgstr "पुस्तक निरस्तीकरण अनुरोध"
+
+#~ msgid "Username"
+#~ msgstr "उपयोगकर्ता नाम"
+
+#~ msgid "Username is required."
+#~ msgstr "उपयोगकर्ता नाम दर्ज करना अनिवार्य है।"
+
+#~ msgid "Username cannot exceed 50 characters."
+#~ msgstr "उपयोगकर्ता नाम 50 अक्षरों से अधिक नहीं हो सकता।"
+
+#~ msgid "Password"
+#~ msgstr "पासवर्ड"
+
+#~ msgid "Password is required."
+#~ msgstr "पासवर्ड दर्ज करना अनिवार्य है।"
+
