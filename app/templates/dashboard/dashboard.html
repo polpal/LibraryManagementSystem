@@ -1,19 +1,15 @@
 {% extends "base.html" %} {% block page_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
-{% endblock %} {% block title %} Dashboard {% endblock %} {% block content %} {% include
+{% endblock %} {% block title %} {{ _('Dashboard') }} {% endblock %} {% block content %} {% include
 "dashboard/_header.html" %}
 
 <!-- Dashboard Statistics -->
-<div
-    id="dashboard-statistics"
-    data-refresh-url="{{ url_for('dashboard.refresh_dashboard') }}"
->
+<div id="dashboard-statistics" data-refresh-url="{{ url_for('dashboard.refresh_dashboard') }}">
     {% include "dashboard/_statistics.html" %}
 </div>
 
 <!-- Quick Actions -->
-{% if current_user.role in ("Admin", "Librarian") %}
-    {% include "dashboard/_quick_actions.html" %}
+{% if current_user.role in ("Admin", "Librarian") %} {% include "dashboard/_quick_actions.html" %}
 {% endif %}
 
 <!-- Recent Activity -->

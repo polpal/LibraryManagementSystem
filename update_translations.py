@@ -89,6 +89,152 @@ TRANSLATIONS = {
         "বই বাতিলের আবেদন",
         "पुस्तक निरस्तीकरण अनुरोध",
     ),
+    # ==================================================
+    # Dashboard translations
+    # ==================================================
+    # Dashboard header
+    "Library Dashboard": (
+        "গ্রন্থাগার ড্যাশবোর্ড",
+        "पुस्तकालय डैशबोर्ड",
+    ),
+    "Welcome": (
+        "স্বাগতম",
+        "स्वागत है",
+    ),
+    "Admin": (
+        "প্রশাসক",
+        "प्रशासक",
+    ),
+    "Librarian": (
+        "গ্রন্থাগারিক",
+        "पुस्तकालयाध्यक्ष",
+    ),
+    "Member": (
+        "সদস্য",
+        "सदस्य",
+    ),
+    # Dashboard status summary
+    "Today's Status:": (
+        "আজকের অবস্থা:",
+        "आज की स्थिति:",
+    ),
+    "Books Available": (
+        "উপলব্ধ বই",
+        "उपलब्ध पुस्तकें",
+    ),
+    "Books Issued": (
+        "ইস্যু করা বই",
+        "जारी पुस्तकें",
+    ),
+    "Overdue": (
+        "মেয়াদোত্তীর্ণ",
+        "अतिदेय",
+    ),
+    # Admin dashboard
+    "Total Users": (
+        "মোট ব্যবহারকারী",
+        "कुल उपयोगकर्ता",
+    ),
+    "Manage system users": (
+        "ব্যবহারকারী পরিচালনা",
+        "उपयोगकर्ताओं का प्रबंधन",
+    ),
+    # Shared staff dashboard cards
+    "Total Books": (
+        "মোট বই",
+        "कुल पुस्तकें",
+    ),
+    "View all books": (
+        "সব বই দেখুন",
+        "सभी पुस्तकें देखें",
+    ),
+    "Available Books": (
+        "উপলব্ধ বই",
+        "उपलब्ध पुस्तकें",
+    ),
+    "View available books": (
+        "উপলব্ধ বই দেখুন",
+        "उपलब्ध पुस्तकें देखें",
+    ),
+    "View issued books": (
+        "ইস্যু করা বই দেখুন",
+        "जारी पुस्तकें देखें",
+    ),
+    "Total Members": (
+        "মোট সদস্য",
+        "कुल सदस्य",
+    ),
+    "View members": (
+        "সদস্যদের দেখুন",
+        "सदस्य देखें",
+    ),
+    "Overdue Books": (
+        "মেয়াদোত্তীর্ণ বই",
+        "अतिदेय पुस्तकें",
+    ),
+    "Check overdue books": (
+        "মেয়াদোত্তীর্ণ বই দেখুন",
+        "अतिदेय पुस्तकें देखें",
+    ),
+    "Active Members": (
+        "সক্রিয় সদস্য",
+        "सक्रिय सदस्य",
+    ),
+    "View active members": (
+        "সক্রিয় সদস্যদের দেখুন",
+        "सक्रिय सदस्य देखें",
+    ),
+    # Member dashboard
+    "My Issued Books": (
+        "আমার ইস্যু করা বই",
+        "मेरी जारी पुस्तकें",
+    ),
+    "View my issued books": (
+        "আমার ইস্যু করা বই দেখুন",
+        "मेरी जारी पुस्तकें देखें",
+    ),
+    "My Overdue Books": (
+        "আমার মেয়াদোত্তীর্ণ বই",
+        "मेरी अतिदेय पुस्तकें",
+    ),
+    # Quick actions
+    "Quick Actions": (
+        "দ্রুত কার্যক্রম",
+        "त्वरित कार्य",
+    ),
+    "Add Book": (
+        "বই যোগ করুন",
+        "पुस्तक जोड़ें",
+    ),
+    "Add Member": (
+        "সদস্য যোগ করুন",
+        "सदस्य जोड़ें",
+    ),
+    # Recent activity
+    "My Recent Activity": (
+        "আমার সাম্প্রতিক কার্যকলাপ",
+        "मेरी हाल की गतिविधियाँ",
+    ),
+    "Recent Transactions": (
+        "সাম্প্রতিক লেনদেন",
+        "हाल के लेनदेन",
+    ),
+    "Transaction No.": (
+        "লেনদেন নম্বর",
+        "लेनदेन संख्या",
+    ),
+    "Book Name": (
+        "বইয়ের নাম",
+        "पुस्तक का नाम",
+    ),
+    "Issue Date": (
+        "ইস্যুর তারিখ",
+        "जारी करने की तिथि",
+    ),
+    "No recent transactions found.": (
+        "কোনো সাম্প্রতিক লেনদেন পাওয়া যায়নি।",
+        "कोई हाल का लेनदेन नहीं मिला।",
+    ),
 }
 
 
@@ -112,15 +258,16 @@ def update_catalog(language, translation_index):
         if not message.id:
             continue
 
-        # Preserve all existing translations.
-        if message.string:
+        # Preserve existing verified translations.
+        if message.string and not message.fuzzy:
             preserved += 1
             continue
 
-        # Only update known singular messages.
+        # Update missing or fuzzy translations using known singular messages.
         if isinstance(message.id, str) and message.id in TRANSLATIONS:
             message.string = TRANSLATIONS[message.id][translation_index]
 
+            # Remove the fuzzy flag after applying our reviewed translation.
             message.flags.discard("fuzzy")
 
             updated += 1

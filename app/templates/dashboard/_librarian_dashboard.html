@@ -1,7 +1,8 @@
 <div class="alert alert-info shadow-sm">
-    <strong>Today's Status:</strong>
-    Books Available: {{ available_books }} | Books Issued: {{ issued_books }} | Overdue: {{
-    overdue_books }}
+    <strong>{{ _("Today's Status:") }}</strong>
+
+    {{ _('Books Available') }}: {{ available_books }} | {{ _('Books Issued') }}: {{ issued_books }}
+    | {{ _('Overdue') }}: {{ overdue_books }}
 </div>
 
 <div class="row g-3">{% include "dashboard/_staff_cards.html" %}</div>

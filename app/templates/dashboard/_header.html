@@ -1,7 +1,11 @@
 <div class="dashboard-header mb-4">
-    <h2 class="fw-bold">Library Dashboard</h2>
+    <h2 class="fw-bold">{{ _('Library Dashboard') }}</h2>
 
-    <p class="mb-1">Welcome, <strong>{{ current_user.username }}</strong></p>
+    <p class="mb-1">{{ _('Welcome') }}, <strong>{{ current_user.username }}</strong></p>
 
-    <span class="badge bg-dark"> {{ current_user.role }} </span>
+    <span class="badge bg-dark">
+        {% if current_user.role == "Admin" %} {{ _('Admin') }} {% elif current_user.role ==
+        "Librarian" %} {{ _('Librarian') }} {% elif current_user.role == "Member" %} {{ _('Member')
+        }} {% else %} {{ current_user.role }} {% endif %}
+    </span>
 </div>

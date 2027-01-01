@@ -1,71 +1,67 @@
 <div class="row g-3">
     <!-- Total Books -->
-
     <div class="col-md-6 col-lg-3">
         <a href="{{ url_for('book.books') }}" class="text-decoration-none">
             <div class="card dashboard-card card-books shadow-sm">
                 <div class="card-body">
                     <div class="card-icon">📚</div>
 
-                    <h5>Total Books</h5>
+                    <h5>{{ _('Total Books') }}</h5>
 
                     <h2>{{ total_books }}</h2>
 
-                    <p>View all books →</p>
+                    <p>{{ _('View all books') }} &rarr;</p>
                 </div>
             </div>
         </a>
     </div>
 
     <!-- Available Books -->
-
     <div class="col-md-6 col-lg-3">
         <a href="{{ url_for('book.books', status='Available') }}" class="text-decoration-none">
             <div class="card dashboard-card card-available shadow-sm">
                 <div class="card-body">
                     <div class="card-icon">📗</div>
 
-                    <h5>Available Books</h5>
+                    <h5>{{ _('Available Books') }}</h5>
 
                     <h2 id="available_books">{{ available_books }}</h2>
 
-                    <p>View available books →</p>
+                    <p>{{ _('View available books') }} &rarr;</p>
                 </div>
             </div>
         </a>
     </div>
 
     <!-- My Issued Books -->
-
     <div class="col-md-6 col-lg-3">
         <a href="{{ url_for('member.my_books', status='Active') }}" class="text-decoration-none">
             <div class="card dashboard-card card-issued shadow-sm">
                 <div class="card-body">
                     <div class="card-icon">📕</div>
 
-                    <h5>My Issued Books</h5>
+                    <h5>{{ _('My Issued Books') }}</h5>
 
                     <h2 id="my_issued_books">{{ my_issued_books }}</h2>
 
-                    <p>View my issued books →</p>
+                    <p>{{ _('View my issued books') }} &rarr;</p>
                 </div>
             </div>
         </a>
     </div>
 
     <!-- My Overdue Books -->
-
     <div class="col-md-6 col-lg-3">
         <a href="{{ url_for('member.my_books', status='Overdue') }}" class="text-decoration-none">
             <div class="card dashboard-card card-overdue shadow-sm">
                 <div class="card-body">
                     <div class="card-icon">⚠️</div>
 
-                    <h5>My Overdue Books</h5>
+                    <h5>{{ _('My Overdue Books') }}</h5>
 
                     <h2 id="my_overdue_books">{{ my_overdue_books }}</h2>
 
-                    <p>Check overdue books →</p>
+                    <p>{{ _('Check overdue books') }} &rarr;</p>
                 </div>
             </div>
         </a>

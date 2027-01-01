@@ -1,8 +1,8 @@
 <div class="card shadow-sm mt-5 dashboard-transactions">
     <div class="card-header text-center">
         <h5 class="mb-0">
-            {% if current_user.role == "Member" %} My Recent Activity {% else %} Recent Transactions
-            {% endif %}
+            {% if current_user.role == "Member" %} {{ _('My Recent Activity') }} {% else %} {{
+            _('Recent Transactions') }} {% endif %}
         </h5>
     </div>
 
@@ -11,19 +11,19 @@
             <table
                 id="recentActivityTable"
                 class="library-table table table-bordered table-striped table-hover"
-                data-empty-message="No recent transactions found."
+                data-empty-message="{{ _('No recent transactions found.') }}"
             >
                 <thead class="table-dark">
                     <tr>
-                        <th class="text-center">Transaction No.</th>
+                        <th class="text-center">{{ _('Transaction No.') }}</th>
 
-                        <th class="text-center">Book Name</th>
+                        <th class="text-center">{{ _('Book Name') }}</th>
 
                         {% if current_user.role != "Member" %}
-                        <th class="text-center">Member</th>
+                        <th class="text-center">{{ _('Member') }}</th>
                         {% endif %}
 
-                        <th class="text-center">Issue Date</th>
+                        <th class="text-center">{{ _('Issue Date') }}</th>
                     </tr>
                 </thead>
 

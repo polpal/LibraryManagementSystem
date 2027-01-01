@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 12:15+0530\n"
+"POT-Creation-Date: 2027-01-01 14:01+0530\n"
 "PO-Revision-Date: 2026-12-29 18:00+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -149,6 +149,166 @@ msgstr "पासवर्ड दर्ज करें"
 msgid "Forgot Password?"
 msgstr "पासवर्ड भूल गए?"
 
+#: app/templates/dashboard/_admin_dashboard.html:2
+#: app/templates/dashboard/_librarian_dashboard.html:2
+msgid "Today's Status:"
+msgstr "आज की स्थिति:"
+
+#: app/templates/dashboard/_admin_dashboard.html:4
+#: app/templates/dashboard/_librarian_dashboard.html:4
+msgid "Books Available"
+msgstr "उपलब्ध पुस्तकें"
+
+#: app/templates/dashboard/_admin_dashboard.html:4
+#: app/templates/dashboard/_librarian_dashboard.html:4
+msgid "Books Issued"
+msgstr "जारी पुस्तकें"
+
+#: app/templates/dashboard/_admin_dashboard.html:5
+#: app/templates/dashboard/_librarian_dashboard.html:5
+msgid "Overdue"
+msgstr "अतिदेय"
+
+#: app/templates/dashboard/_admin_dashboard.html:16
+msgid "Total Users"
+msgstr "कुल उपयोगकर्ता"
+
+#: app/templates/dashboard/_admin_dashboard.html:20
+msgid "Manage system users"
+msgstr "उपयोगकर्ताओं का प्रबंधन"
+
+#: app/templates/dashboard/_header.html:2
+msgid "Library Dashboard"
+msgstr "पुस्तकालय डैशबोर्ड"
+
+#: app/templates/dashboard/_header.html:4
+msgid "Welcome"
+msgstr "स्वागत है"
+
+#: app/templates/dashboard/_header.html:7
+msgid "Admin"
+msgstr "प्रशासक"
+
+#: app/templates/dashboard/_header.html:8
+msgid "Librarian"
+msgstr "पुस्तकालयाध्यक्ष"
+
+#: app/templates/dashboard/_header.html:8
+#: app/templates/dashboard/_recent_activity.html:23
+msgid "Member"
+msgstr "सदस्य"
+
+#: app/templates/dashboard/_member_dashboard.html:9
+#: app/templates/dashboard/_staff_cards.html:9
+msgid "Total Books"
+msgstr "कुल पुस्तकें"
+
+#: app/templates/dashboard/_member_dashboard.html:13
+#: app/templates/dashboard/_staff_cards.html:13
+msgid "View all books"
+msgstr "सभी पुस्तकें देखें"
+
+#: app/templates/dashboard/_member_dashboard.html:26
+#: app/templates/dashboard/_staff_cards.html:26
+msgid "Available Books"
+msgstr "उपलब्ध पुस्तकें"
+
+#: app/templates/dashboard/_member_dashboard.html:30
+#: app/templates/dashboard/_staff_cards.html:30
+msgid "View available books"
+msgstr "उपलब्ध पुस्तकें देखें"
+
+#: app/templates/dashboard/_member_dashboard.html:43
+msgid "My Issued Books"
+msgstr "मेरी जारी पुस्तकें"
+
+#: app/templates/dashboard/_member_dashboard.html:47
+msgid "View my issued books"
+msgstr "मेरी जारी पुस्तकें देखें"
+
+#: app/templates/dashboard/_member_dashboard.html:60
+msgid "My Overdue Books"
+msgstr "मेरी अतिदेय पुस्तकें"
+
+#: app/templates/dashboard/_member_dashboard.html:64
+#: app/templates/dashboard/_staff_cards.html:81
+msgid "Check overdue books"
+msgstr "अतिदेय पुस्तकें देखें"
+
+#: app/templates/dashboard/_quick_actions.html:2
+msgid "Quick Actions"
+msgstr "त्वरित कार्य"
+
+#: app/templates/dashboard/_quick_actions.html:7
+msgid "Add Book"
+msgstr "पुस्तक जोड़ें"
+
+#: app/templates/dashboard/_quick_actions.html:13
+msgid "Add Member"
+msgstr "सदस्य जोड़ें"
+
+#: app/templates/dashboard/_quick_actions.html:19
+#: app/utils/menu_translation.py:16
+msgid "Issue Book"
+msgstr "पुस्तक जारी करें"
+
+#: app/templates/dashboard/_recent_activity.html:4
+msgid "My Recent Activity"
+msgstr "मेरी हाल की गतिविधियाँ"
+
+#: app/templates/dashboard/_recent_activity.html:5
+msgid "Recent Transactions"
+msgstr "हाल के लेनदेन"
+
+#: app/templates/dashboard/_recent_activity.html:14
+msgid "No recent transactions found."
+msgstr "कोई हाल का लेनदेन नहीं मिला।"
+
+#: app/templates/dashboard/_recent_activity.html:18
+msgid "Transaction No."
+msgstr "लेनदेन संख्या"
+
+#: app/templates/dashboard/_recent_activity.html:20
+msgid "Book Name"
+msgstr "पुस्तक का नाम"
+
+#: app/templates/dashboard/_recent_activity.html:26
+msgid "Issue Date"
+msgstr "जारी करने की तिथि"
+
+#: app/templates/dashboard/_staff_cards.html:43
+#: app/utils/menu_translation.py:15
+msgid "Issued Books"
+msgstr "जारी पुस्तकें"
+
+#: app/templates/dashboard/_staff_cards.html:47
+msgid "View issued books"
+msgstr "जारी पुस्तकें देखें"
+
+#: app/templates/dashboard/_staff_cards.html:60
+msgid "Total Members"
+msgstr "कुल सदस्य"
+
+#: app/templates/dashboard/_staff_cards.html:64
+msgid "View members"
+msgstr "सदस्य देखें"
+
+#: app/templates/dashboard/_staff_cards.html:77
+msgid "Overdue Books"
+msgstr "अतिदेय पुस्तकें"
+
+#: app/templates/dashboard/_staff_cards.html:94
+msgid "Active Members"
+msgstr "सक्रिय सदस्य"
+
+#: app/templates/dashboard/_staff_cards.html:98
+msgid "View active members"
+msgstr "सक्रिय सदस्य देखें"
+
+#: app/templates/dashboard/dashboard.html:3 app/utils/menu_translation.py:12
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
 #: app/templates/includes/accessibility_toolbar.html:10
 #: app/templates/includes/accessibility_toolbar.html:11
 msgid "Decrease font size"
@@ -179,10 +339,6 @@ msgstr "लाइट मोड चालू करें"
 msgid "Select language"
 msgstr "भाषा चुनें"
 
-#: app/utils/menu_translation.py:12
-msgid "Dashboard"
-msgstr "डैशबोर्ड"
-
 #: app/utils/menu_translation.py:13
 msgid "Books"
 msgstr "पुस्तकें"
@@ -190,14 +346,6 @@ msgstr "पुस्तकें"
 #: app/utils/menu_translation.py:14
 msgid "Members"
 msgstr "सदस्य"
-
-#: app/utils/menu_translation.py:15
-msgid "Issued Books"
-msgstr "जारी पुस्तकें"
-
-#: app/utils/menu_translation.py:16
-msgid "Issue Book"
-msgstr "पुस्तक जारी करें"
 
 #: app/utils/menu_translation.py:17
 msgid "Users"

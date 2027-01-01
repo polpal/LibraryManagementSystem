@@ -1,6 +1,174 @@
 console.log("Library Management System JavaScript loaded.");
 
 // =========================
+// DataTables language configurations
+// =========================
+
+const dataTableLanguages = {
+    en: {
+        emptyTable: "No records available.",
+        zeroRecords: "No matching records found.",
+        info: "Showing _START_ to _END_ of _TOTAL_ entries",
+        infoEmpty: "Showing 0 to 0 of 0 entries",
+        infoFiltered: "(filtered from _MAX_ total entries)",
+        lengthMenu: "Show _MENU_ entries",
+        loadingRecords: "Loading...",
+        processing: "Processing...",
+        search: "Search:",
+        paginate: {
+            first: "First",
+            last: "Last",
+            next: "Next",
+            previous: "Previous",
+        },
+        aria: {
+            orderable: "Order by this column",
+            orderableReverse: "Reverse order this column",
+            orderableRemove: "Remove ordering for this column",
+        },
+    },
+
+    bn: {
+        emptyTable: "কোনো রেকর্ড পাওয়া যায়নি।",
+        zeroRecords: "কোনো মিলযুক্ত রেকর্ড পাওয়া যায়নি।",
+        info: "মোট _TOTAL_টি রেকর্ডের মধ্যে _START_ থেকে _END_ দেখানো হচ্ছে",
+        infoEmpty: "কোনো রেকর্ড দেখানো হচ্ছে না",
+        infoFiltered: "(মোট _MAX_টি রেকর্ড থেকে ফিল্টার করা হয়েছে)",
+        lengthMenu: "_MENU_টি রেকর্ড দেখান",
+        loadingRecords: "লোড হচ্ছে...",
+        processing: "প্রক্রিয়াকরণ চলছে...",
+        search: "অনুসন্ধান:",
+        paginate: {
+            first: "প্রথম",
+            last: "শেষ",
+            next: "পরবর্তী",
+            previous: "পূর্ববর্তী",
+        },
+        aria: {
+            orderable: "এই কলাম অনুযায়ী সাজান",
+            orderableReverse: "এই কলামের বিপরীত ক্রমে সাজান",
+            orderableRemove: "এই কলামের সাজানোর ক্রম সরান",
+        },
+    },
+
+    hi: {
+        emptyTable: "कोई रिकॉर्ड उपलब्ध नहीं है।",
+        zeroRecords: "कोई मेल खाता रिकॉर्ड नहीं मिला।",
+        info: "कुल _TOTAL_ रिकॉर्ड में से _START_ से _END_ तक दिखाए जा रहे हैं",
+        infoEmpty: "कोई रिकॉर्ड नहीं दिखाया जा रहा है",
+        infoFiltered: "(कुल _MAX_ रिकॉर्ड में से फ़िल्टर किए गए)",
+        lengthMenu: "_MENU_ रिकॉर्ड दिखाएँ",
+        loadingRecords: "लोड हो रहा है...",
+        processing: "प्रक्रिया जारी है...",
+        search: "खोजें:",
+        paginate: {
+            first: "प्रथम",
+            last: "अंतिम",
+            next: "अगला",
+            previous: "पिछला",
+        },
+        aria: {
+            orderable: "इस कॉलम के अनुसार क्रमबद्ध करें",
+            orderableReverse: "इस कॉलम का क्रम उलटें",
+            orderableRemove: "इस कॉलम का क्रम हटाएँ",
+        },
+    },
+};
+
+// =========================
+// DataTables language selector
+// =========================
+
+function getDataTableLanguage() {
+    const language = document.documentElement.lang;
+
+    return Object.hasOwn(dataTableLanguages, language)
+        ? dataTableLanguages[language]
+        : dataTableLanguages.en;
+}
+
+// =========================
+// Table-specific message translations
+// =========================
+
+const tableMessageTranslations = {
+    "No books are currently available.": {
+        bn: "বর্তমানে কোনো বই উপলব্ধ নেই।",
+        hi: "वर्तमान में कोई पुस्तक उपलब्ध नहीं है।",
+    },
+
+    "No matching books found.": {
+        bn: "অনুসন্ধানের সঙ্গে মেলে এমন কোনো বই পাওয়া যায়নি।",
+        hi: "कोई मेल खाती पुस्तक नहीं मिली।",
+    },
+
+    "No books are currently issued.": {
+        bn: "বর্তমানে কোনো বই ইস্যু করা নেই।",
+        hi: "वर्तमान में कोई पुस्तक जारी नहीं है।",
+    },
+
+    "No matching issued books found.": {
+        bn: "অনুসন্ধানের সঙ্গে মেলে এমন কোনো ইস্যু করা বই পাওয়া যায়নি।",
+        hi: "कोई मेल खाती जारी पुस्तक नहीं मिली।",
+    },
+
+    "No users are currently available.": {
+        bn: "বর্তমানে কোনো ব্যবহারকারী নেই।",
+        hi: "वर्तमान में कोई उपयोगकर्ता उपलब्ध नहीं है।",
+    },
+
+    "No matching users found.": {
+        bn: "অনুসন্ধানের সঙ্গে মেলে এমন কোনো ব্যবহারকারী পাওয়া যায়নি।",
+        hi: "कोई मेल खाता उपयोगकर्ता नहीं मिला।",
+    },
+
+    "No members are currently available.": {
+        bn: "বর্তমানে কোনো সদস্য নেই।",
+        hi: "वर्तमान में कोई सदस्य उपलब्ध नहीं है।",
+    },
+
+    "No matching members found.": {
+        bn: "অনুসন্ধানের সঙ্গে মেলে এমন কোনো সদস্য পাওয়া যায়নি।",
+        hi: "कोई मेल खाता सदस्य नहीं मिला।",
+    },
+
+    "No matching borrowing records found.": {
+        bn: "অনুসন্ধানের সঙ্গে মেলে এমন কোনো ধার নেওয়ার রেকর্ড পাওয়া যায়নি।",
+        hi: "कोई मेल खाता उधार रिकॉर्ड नहीं मिला।",
+    },
+
+    "No matching report records found.": {
+        bn: "অনুসন্ধানের সঙ্গে মেলে এমন কোনো রিপোর্ট রেকর্ড পাওয়া যায়নি।",
+        hi: "कोई मेल खाता रिपोर्ट रिकॉर्ड नहीं मिला।",
+    },
+
+    "No discard requests available.": {
+        bn: "কোনো বাতিলকরণের আবেদন নেই।",
+        hi: "कोई पुस्तक निष्कासन अनुरोध उपलब्ध नहीं है।",
+    },
+
+    "No matching discard requests found.": {
+        bn: "অনুসন্ধানের সঙ্গে মেলে এমন কোনো বাতিলকরণের আবেদন পাওয়া যায়নি।",
+        hi: "कोई मेल खाता पुस्तक निष्कासन अनुरोध नहीं मिला।",
+    },
+
+    "No recent transactions found.": {
+        bn: "কোনো সাম্প্রতিক লেনদেন পাওয়া যায়নি।",
+        hi: "कोई हाल का लेनदेन नहीं मिला।",
+    },
+};
+
+// =========================
+// Table-specific message translator
+// =========================
+
+function translateTableMessage(message) {
+    const language = document.documentElement.lang;
+
+    return tableMessageTranslations[message]?.[language] ?? message;
+}
+
+// =========================
 // Table-specific configurations
 // =========================
 
@@ -88,12 +256,16 @@ function initializeLibraryTables(container = document) {
                 lengthChange: config.lengthChange ?? true,
 
                 language: {
+                    ...getDataTableLanguage(),
+
                     emptyTable:
                         table.attr("data-empty-message") ||
-                        config.emptyTable ||
-                        "No records available.",
+                        translateTableMessage(config.emptyTable) ||
+                        getDataTableLanguage().emptyTable,
 
-                    zeroRecords: config.zeroRecords || "No matching records found.",
+                    zeroRecords:
+                        translateTableMessage(config.zeroRecords) ||
+                        getDataTableLanguage().zeroRecords,
                 },
             });
         });
